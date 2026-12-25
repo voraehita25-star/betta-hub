@@ -115,6 +115,45 @@ export const articles: Article[] = [
     author: "ผู้ดูแล BettaHub",
     available: true,
   },
+  {
+    slug: "betta-budget",
+    category: "คู่มือมือใหม่",
+    title: "เลี้ยงปลากัดใช้งบเท่าไหร่? เช็กลิสต์อุปกรณ์พร้อมราคา",
+    excerpt:
+      "รวมราคาของที่ต้องซื้อทีละชิ้น ชุดเล็กสุดกับชุดมีกรองต่างกันเท่าไหร่ อะไรซื้อก่อน อะไรรอได้ และค่าไฟต่อเดือนของปั๊มลม",
+    image: "/images/betta-blue.jpg",
+    imageAlt: "ปลากัดสีน้ำเงินครีบพลิ้ว พื้นหลังสีดำ",
+    readMin: 5,
+    date: "2026-12-25",
+    author: "ผู้ดูแล BettaHub",
+    available: true,
+  },
+  {
+    slug: "sponge-filter-setup",
+    category: "วิธีติดตั้ง",
+    title: "วิธีต่อกรองฟองน้ำกับปั๊มลม ทีละขั้น พร้อมวิธีแก้เมื่อลมไม่ออก",
+    excerpt:
+      "ต่อสายตรงไหน เช็ควาล์วหันด้านไหน วางปั๊มลมสูงหรือต่ำกว่าตู้ ลดแรงลมอย่างไรไม่ให้ปลากัดเหนื่อย และล้างฟองน้ำเมื่อไหร่",
+    image: "/images/filter.jpg",
+    imageAlt: "ปลากัดครีบยาวสีแดง-น้ำเงินว่ายในตู้น้ำโทนมืด",
+    readMin: 5,
+    date: "2026-12-25",
+    author: "ผู้ดูแล BettaHub",
+    available: true,
+  },
+  {
+    slug: "betta-not-eating",
+    category: "การดูแล",
+    title: "ปลากัดไม่กินอาหาร เกิดจากอะไร? เช็กทีละข้อก่อนสายเกินไป",
+    excerpt:
+      "ปลาเพิ่งมาใหม่ น้ำเย็นช่วงหน้าหนาว น้ำเสีย ท้องอืด หรือป่วย — ลำดับการเช็กที่ทำได้เองที่บ้าน และอาการที่ควรพาไปหาสัตวแพทย์",
+    image: "/images/betta-white.jpg",
+    imageAlt: "ปลากัดสีขาวครีบสง่างาม พื้นหลังสีดำ",
+    readMin: 6,
+    date: "2026-12-25",
+    author: "ผู้ดูแล BettaHub",
+    available: true,
+  },
 ];
 
 // ภายในโมดูลเท่านั้น — หน้าเพจใช้ getArticleOrThrow/getAdjacentArticles (ไม่เผยตัวที่คืน undefined ออกไป)

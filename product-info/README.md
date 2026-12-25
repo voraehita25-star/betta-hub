@@ -20,11 +20,11 @@ product-info/
 ## ✅ สถานะสินค้า (ขึ้นเว็บครบทุกชิ้นแล้ว)
 | โฟลเดอร์ | key | สินค้า | ราคา | บทความ |
 |----------|-----|--------|------|--------|
-| `betta-tank/` | `betta-tank-5l` | ตู้ปลานาโน 10 นิ้ว | 350฿ | จัดตู้ |
-| `betta-pellets/` | `betta-pellets` | อาหาร Hikari Bio-Gold | 65/195฿ | ให้อาหาร |
-| `sponge-filter/` | `sponge-filter` | กรองฟองน้ำ XINYOU (4 รุ่น) | 45–85฿ | จัดตู้ + เครื่องกรอง |
-| `air-pump/` | `air-pump` | ปั๊มลม SOBO SB-348 | 220฿ | เครื่องกรอง |
-| `air-line/` | `air-line` | สายซิลิโคน AQUAPRO | 22/82฿ | เครื่องกรอง |
+| `betta-tank/` | `betta-tank-5l` | ตู้ปลานาโน 10 นิ้ว | 350฿ | จัดตู้ + งบ |
+| `betta-pellets/` | `betta-pellets` | อาหาร Hikari Bio-Gold | 65/195฿ | ให้อาหาร + งบ + ไม่กินอาหาร |
+| `sponge-filter/` | `sponge-filter` | กรองฟองน้ำ XINYOU (4 รุ่น) | 45–85฿ | จัดตู้ + เครื่องกรอง + งบ + ต่อกรอง |
+| `air-pump/` | `air-pump` | ปั๊มลม SOBO SB-348 | 220฿ | เครื่องกรอง + งบ + ต่อกรอง |
+| `air-line/` | `air-line` | สายซิลิโคน AQUAPRO | 22/82฿ | เครื่องกรอง + งบ + ต่อกรอง |
 
 ลิงก์จริงทั้งหมดอยู่ใน `src/lib/affiliate.ts` (key ตรงกับตารางด้านบน)
 
