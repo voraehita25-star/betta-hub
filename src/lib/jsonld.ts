@@ -2,7 +2,7 @@ import type { Article } from "@/lib/content";
 import { SITE_NAME, SITE_AUTHOR, getSiteUrl, imageDims } from "@/lib/site";
 
 // สร้าง structured data (schema.org) ให้ Google/AI เข้าใจหน้าเว็บ
-// ยึดความซื่อสัตย์: author เป็น Person ตามที่ลงชื่อจริง, ไม่ปลอม Organization/logo (ขัดหน้า privacy ที่ระบุว่าไม่ใช่องค์กร)
+// ยึดความซื่อสัตย์: author เป็น Person ตามนามแฝงที่บอกไว้ใน /about, ไม่ปลอม Organization/logo (ขัดหน้า privacy ที่ระบุว่าไม่ใช่องค์กร)
 // และไม่ใส่ aggregateRating/review/HowTo ปลอม
 
 // หัวข้อที่ผู้เขียนเชี่ยวชาญ — เสริมสัญญาณ E-E-A-T (ใช้ใน author ของบทความ + ProfilePage ของ /about)
@@ -115,7 +115,7 @@ export function aboutJsonLd() {
       name: SITE_AUTHOR,
       url: `${base}/about`,
       description:
-        "ผู้ดูแลและผู้เขียน BettaHub เว็บข้อมูลเรื่องปลากัดที่ทำเป็นงานอดิเรกโดยบุคคลคนเดียว ไม่ใช่องค์กร",
+        "ผู้ดูแล BettaHub เว็บข้อมูลเรื่องปลากัดที่ทำเป็นงานอดิเรกโดยบุคคลคนเดียว ไม่ใช่องค์กร",
       knowsAbout: KNOWS_ABOUT,
     },
   };

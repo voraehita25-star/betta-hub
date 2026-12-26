@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { aboutJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { SITE_AUTHOR } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumb } from "@/components/breadcrumb";
 
@@ -51,6 +52,9 @@ export default function AboutPage() {
         <p>
           BettaHub เป็นเว็บข้อมูลเรื่องปลากัดที่ดูแลโดยคนเลี้ยงปลาคนเดียวเป็นงานอดิเรก ไม่ใช่บริษัทหรือองค์กร
           เริ่มจากตอนหัดเลี้ยงใหม่ๆ แล้วพบว่าข้อมูลภาษาไทยที่ครบและตรวจสอบที่มาได้หายากกว่าที่คิด
+        </p>
+        <p>
+          ผู้ดูแลเว็บใช้นามแฝงว่า <strong>{SITE_AUTHOR}</strong> ตามชื่อฟองที่ปลากัดตัวผู้ก่อไว้ที่ผิวน้ำเพื่อเก็บไข่
         </p>
 
         <h2>ข้อมูลมาจากไหน</h2>
