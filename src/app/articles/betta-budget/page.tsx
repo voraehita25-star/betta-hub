@@ -194,6 +194,7 @@ export default function Article() {
           { src: "/images/products/sponge-filter-xy2835.png", alt: "กรองฟองน้ำ XINYOU XY-2835 สำหรับตู้ปลากัด", label: "กรอง" },
           { src: "/images/products/air-pump-sobo-sb348.png", alt: "ปั๊มลมตู้ปลา SOBO SB-348 แบบ 2 ทาง พร้อมกล่อง", label: "ปั๊มลม" },
           { src: "/images/products/air-line-silicone-light.png", alt: "สายซิลิโคนตู้ปลา AQUAPRO สีเทาอ่อน ขนาด 4/6 มม.", label: "สายลม" },
+          { src: "/images/products/check-valve-4mm.jpg", alt: "เช็ควาล์วพลาสติกสองตัว ยาว 5.4 ซม. หัวต่อ 4 มม.", label: "เช็ควาล์ว" },
         ]}
         links={[
           { label: "เช็กราคากรอง", key: "sponge-filter" },

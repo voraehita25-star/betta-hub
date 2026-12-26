@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useId } from "react";
-import { affiliateHref } from "@/lib/affiliate";
+import { AFFILIATE, affiliateHref } from "@/lib/affiliate";
 import { keepWords } from "@/components/keep-words";
 import { ProductGallery, type ProductImage } from "@/components/product-gallery";
 import { ReportLink } from "@/components/report-link";
@@ -72,13 +72,14 @@ export function GearPick({
   const headingId = useId();
   // ลำดับความสำคัญ: href ที่ส่งตรง > ลิงก์จาก registry ตาม affiliateKey (กรองให้เหลือเฉพาะ https://)
   const resolvedHref = safeHref(href ?? (affiliateKey ? affiliateHref(affiliateKey) : undefined));
-  // รวมรูปให้อยู่รูปแบบเดียว (หลายรูป หรือรูปเดี่ยว) เพื่อให้ผ่าน ProductGallery ทั้งหมด → ได้ lightbox เหมือนกัน
-  const galleryImages: ProductImage[] | null =
-    images && images.length > 0
-      ? images
-      : image
-        ? [{ src: image, alt: imageAlt ?? name }]
-        : null;
+  const productKeys = links?.flatMap((link) => link.key ?? []) ?? (affiliateKey ? [affiliateKey] : []);
+  // รวมรูปให้อยู่รูปแบบเดียว เพื่อให้ผ่าน ProductGallery ทั้งหมด → ได้ lightbox เหมือนกัน
+  // การ์ดที่ไม่ได้ส่งรูปมาเองใช้รูปหน้าร้านจาก registry
+  const galleryImages: ProductImage[] =
+    images ??
+    (image
+      ? [{ src: image, alt: imageAlt ?? name }]
+      : productKeys.flatMap((key) => AFFILIATE[key]?.images ?? []));
   // รายการปุ่มลิงก์: ใช้ links ถ้าส่งมา ไม่งั้นใช้ลิงก์เดี่ยวจาก href/affiliateKey
   const ctas = (
     links && links.length > 0
@@ -92,8 +93,8 @@ export function GearPick({
       aria-labelledby={headingId}
       className="my-8 flow-root max-w-[44rem] border border-border p-5 leading-relaxed"
     >
-      <div className={galleryImages ? "flex flex-col gap-5 sm:flex-row sm:items-start" : undefined}>
-        {galleryImages && (
+      <div className={galleryImages.length > 0 ? "flex flex-col gap-5 sm:flex-row sm:items-start" : undefined}>
+        {galleryImages.length > 0 && (
           <div className="w-32 shrink-0">
             <ProductGallery images={galleryImages} />
           </div>
