@@ -1,9 +1,9 @@
 // ค่าคงที่อ้างอิงจากคู่มือจริงในเว็บ (ไม่กุตัวเลขเอง):
 // - เปลี่ยนน้ำ 25–50% ต่อสัปดาห์ (setup-betta-tank)
-// - ขั้นต่ำ 3–5 ลิตรต่อปลากัด 1 ตัว
+// - 10 ลิตรขึ้นไปต่อปลากัด 1 ตัว (setup-betta-tank, ขั้นต่ำสุดตาม RSPCA Australia)
 export const WEEKLY_CHANGE_MIN_PCT = 25;
 export const WEEKLY_CHANGE_MAX_PCT = 50;
-export const MIN_LITERS_PER_BETTA = 3;
+export const MIN_LITERS_PER_BETTA = 10;
 
 export type LengthUnit = "in" | "cm";
 

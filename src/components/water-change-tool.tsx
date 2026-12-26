@@ -35,7 +35,7 @@ const PLACEHOLDERS: Record<LengthUnit, { l: string; w: string; h: string }> = {
 export function WaterChangeTool() {
   const [mode, setMode] = useState<Mode>("liters");
   const [unit, setUnit] = useState<LengthUnit>("in");
-  const [volume, setVolume] = useState("5");
+  const [volume, setVolume] = useState(String(MIN_LITERS_PER_BETTA));
   const [len, setLen] = useState("");
   const [wid, setWid] = useState("");
   const [hei, setHei] = useState("");
