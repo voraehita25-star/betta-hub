@@ -5,7 +5,7 @@
 // - re-apply ฟอนต์ (next/font แปะ CSS var ไว้บน <html> ของ root layout เท่านั้น ซึ่งหน้านี้แทนที่ → ต้องโหลดเอง ไม่งั้นฟอนต์เพี้ยน)
 // - ใช้ unstable_retry (Next 16.2) ไม่ใช่ reset  - ใช้ React <title> แทน metadata export
 import "./globals.css";
-import { trirong, anuphan } from "@/app/fonts";
+import { bodyFont, headingFont } from "@/app/fonts";
 
 export default function GlobalError({
   unstable_retry,
@@ -14,11 +14,11 @@ export default function GlobalError({
   unstable_retry: () => void;
 }) {
   return (
-    <html lang="th" className={`${trirong.variable} ${anuphan.variable}`}>
+    <html lang="th" className={`${bodyFont.variable} ${headingFont.variable}`}>
       <body className="flex min-h-screen flex-col items-center justify-center bg-background px-5 text-center text-foreground">
         <title>เกิดข้อผิดพลาด · BettaHub</title>
-        <p className="font-heading text-5xl font-semibold tracking-tight text-betta">อ๊ะ!</p>
-        <h1 className="mt-4 font-heading text-2xl font-semibold tracking-tight">
+        <p className="font-heading text-5xl font-semibold text-betta">อ๊ะ!</p>
+        <h1 className="mt-4 font-heading text-2xl font-semibold">
           เกิดข้อผิดพลาดบางอย่าง
         </h1>
         <p className="mt-3 max-w-md text-sm text-muted-foreground">
@@ -26,7 +26,7 @@ export default function GlobalError({
         </p>
         <button
           onClick={() => unstable_retry()}
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-primary"
+          className="mt-8 button"
         >
           ลองอีกครั้ง
         </button>

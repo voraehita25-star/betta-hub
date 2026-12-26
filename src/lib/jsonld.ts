@@ -115,14 +115,14 @@ export function aboutJsonLd() {
       name: SITE_AUTHOR,
       url: `${base}/about`,
       description:
-        "ผู้ดูแลและผู้เขียน BettaHub — ผู้เลี้ยงปลากัดที่แบ่งปันคู่มือและรีวิวอุปกรณ์จากประสบการณ์จริง ดูแลเว็บในฐานะงานอดิเรกของบุคคลคนเดียว ไม่ใช่องค์กร",
+        "ผู้ดูแลและผู้เขียน BettaHub เว็บข้อมูลเรื่องปลากัดที่ทำเป็นงานอดิเรกโดยบุคคลคนเดียว ไม่ใช่องค์กร",
       knowsAbout: KNOWS_ABOUT,
     },
   };
 }
 
 /** FAQPage — emit เฉพาะคำถาม/คำตอบที่แสดงบนหน้าจริงเท่านั้น (กฎ Google + ความซื่อสัตย์) */
-export function faqJsonLd(items: { q: string; a: string }[]) {
+export function faqJsonLd(items: readonly { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

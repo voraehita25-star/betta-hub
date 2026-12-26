@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   weeklyChangeLiters,
-  litersPerBetta,
   litersFromDimensions,
   type LengthUnit,
   MIN_LITERS_PER_BETTA,
@@ -19,7 +18,7 @@ function fmt(n: number) {
 }
 
 const inputClass =
-  "mt-2 w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "mt-2 w-full rounded-sm border border-input bg-background px-4 py-2.5 text-foreground";
 
 // ตัวอย่างค่า placeholder ของแต่ละหน่วย (ตู้ ~12 ลิตร)
 const PLACEHOLDERS: Record<LengthUnit, { l: string; w: string; h: string }> = {
@@ -39,7 +38,6 @@ export function WaterChangeTool() {
   const [len, setLen] = useState("");
   const [wid, setWid] = useState("");
   const [hei, setHei] = useState("");
-  const [fish, setFish] = useState("1");
 
   // โหมดวัดขนาด: คำนวณปริมาตรเต็มจาก ยาว×กว้าง×สูง (ตามหน่วยที่เลือก) แล้วใช้ค่านั้นต่อ
   const dimsVolume =
@@ -47,10 +45,8 @@ export function WaterChangeTool() {
       ? litersFromDimensions(parseFloat(len), parseFloat(wid), parseFloat(hei), unit)
       : null;
   const v = mode === "liters" ? parseFloat(volume) : dimsVolume ?? NaN;
-  const f = parseInt(fish, 10);
   const hasInput = Number.isFinite(v) && v > 0;
   const range = weeklyChangeLiters(hasInput ? v : 0);
-  const perBetta = litersPerBetta(v, f);
 
   const modes: [Mode, string][] = [
     ["liters", "รู้ปริมาตร (ลิตร)"],
@@ -64,12 +60,12 @@ export function WaterChangeTool() {
   const ph = PLACEHOLDERS[unit];
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+    <div className="rounded-sm border border-border bg-background p-6 sm:p-8">
       {/* เลือกวิธีระบุขนาดตู้ */}
       <div
         role="group"
         aria-label="วิธีระบุขนาดตู้"
-        className="inline-flex rounded-full border border-border bg-muted/50 p-1"
+        className="inline-flex rounded-sm border border-border bg-surface p-1"
       >
         {modes.map(([m, label]) => (
           <button
@@ -77,7 +73,7 @@ export function WaterChangeTool() {
             type="button"
             aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`rounded-sm px-4 py-1.5 text-sm font-medium transition-colors ${
               mode === m
                 ? "bg-background text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -90,8 +86,8 @@ export function WaterChangeTool() {
 
       {/* อินพุต */}
       {mode === "liters" ? (
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <label className="block">
+        <div className="mt-5">
+          <label className="block sm:max-w-[12rem]">
             <span className="text-sm font-medium">ปริมาตรตู้ (ลิตร)</span>
             <input
               type="number"
@@ -100,18 +96,6 @@ export function WaterChangeTool() {
               step="0.5"
               value={volume}
               onChange={(e) => setVolume(e.target.value)}
-              className={inputClass}
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium">จำนวนปลากัด</span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min="1"
-              step="1"
-              value={fish}
-              onChange={(e) => setFish(e.target.value)}
               className={inputClass}
             />
           </label>
@@ -124,7 +108,7 @@ export function WaterChangeTool() {
             <div
               role="group"
               aria-label="หน่วยวัด"
-              className="inline-flex rounded-full border border-border bg-muted/50 p-1"
+              className="inline-flex rounded-sm border border-border bg-surface p-1"
             >
               {units.map(([u, label]) => (
                 <button
@@ -132,7 +116,7 @@ export function WaterChangeTool() {
                   type="button"
                   aria-pressed={unit === u}
                   onClick={() => setUnit(u)}
-                  className={`rounded-full px-3.5 py-1 text-sm font-medium transition-colors ${
+                  className={`rounded-sm px-3.5 py-1 text-sm font-medium transition-colors ${
                     unit === u
                       ? "bg-background text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
@@ -185,22 +169,10 @@ export function WaterChangeTool() {
               />
             </label>
           </div>
-          <label className="block sm:max-w-[12rem]">
-            <span className="text-sm font-medium">จำนวนปลากัด</span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min="1"
-              step="1"
-              value={fish}
-              onChange={(e) => setFish(e.target.value)}
-              className={inputClass}
-            />
-          </label>
           {dimsVolume !== null && (
-            <p className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+            <p className="rounded-sm border border-border bg-surface px-4 py-3 text-sm text-muted-foreground">
               ปริมาตรตู้ (เต็ม) ≈ <strong className="text-foreground">{fmt(dimsVolume)} ลิตร</strong>{" "}
-              — น้ำจริงจะน้อยกว่านี้เล็กน้อย เพราะปกติเว้นขอบบนไว้และมีกรวด/ของแต่งกินที่
+              น้ำจริงจะน้อยกว่านี้เล็กน้อย เพราะปกติเว้นขอบบนไว้และมีกรวด/ของแต่งกินที่
             </p>
           )}
         </div>
@@ -210,7 +182,7 @@ export function WaterChangeTool() {
       <div aria-live="polite" className="mt-6 space-y-4">
         {hasInput ? (
           <>
-            <div className="rounded-xl border border-betta/30 bg-betta/5 px-5 py-4">
+            <div className="rounded-sm border border-border bg-surface px-5 py-4">
               <p className="text-sm text-muted-foreground">ควรเปลี่ยนน้ำสัปดาห์ละประมาณ</p>
               <p className="mt-1 font-heading text-2xl font-semibold text-foreground">
                 {fmt(range.min)}–{fmt(range.max)} ลิตร
@@ -218,18 +190,19 @@ export function WaterChangeTool() {
               <p className="mt-1 text-sm text-muted-foreground">
                 ({WEEKLY_CHANGE_MIN_PCT}–{WEEKLY_CHANGE_MAX_PCT}% ของปริมาตรตู้ · ตู้เล็กหรือไม่มีกรองให้เปลี่ยนถี่ขึ้น)
               </p>
+              <p className="mt-1 text-sm text-muted-foreground">คิดจากปลากัดตู้ละ 1 ตัว ปลากัดไม่ควรอยู่รวมกัน</p>
             </div>
 
-            {perBetta !== null && perBetta < MIN_LITERS_PER_BETTA && (
-              <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-5 py-3 text-sm">
-                <strong className="text-destructive">ตู้อาจเล็กไป:</strong> ได้ราว {fmt(perBetta)}{" "}
-                ลิตร/ตัว — คู่มือแนะนำอย่างน้อย {MIN_LITERS_PER_BETTA} ลิตรต่อปลากัด 1 ตัว
+            {v < MIN_LITERS_PER_BETTA && (
+              <div className="rounded-sm border border-destructive/40 bg-warn-surface px-5 py-3 text-sm">
+                <strong className="text-destructive">ตู้อาจเล็กไป:</strong> คู่มือแนะนำอย่างน้อย{" "}
+                {MIN_LITERS_PER_BETTA} ลิตรต่อปลากัด 1 ตัว
               </div>
             )}
 
             <p className="text-sm leading-relaxed text-muted-foreground">
-              <strong className="text-foreground/80">น้ำยาปรับสภาพน้ำ (ดีคลอรีน):</strong>{" "}
-              ใช้ตามอัตราที่ระบุบนฉลากของน้ำยาที่คุณใช้ เทียบกับปริมาณน้ำใหม่ที่เติม —
+              <strong className="text-foreground">น้ำยาปรับสภาพน้ำ (ดีคลอรีน):</strong>{" "}
+              ใช้ตามอัตราที่ระบุบนฉลากของน้ำยาที่คุณใช้ เทียบกับปริมาณน้ำใหม่ที่เติม
               แต่ละสูตรเข้มข้นไม่เท่ากัน เราจึงไม่ระบุปริมาณตายตัว
             </p>
           </>
@@ -244,7 +217,7 @@ export function WaterChangeTool() {
 
       <p className="mt-6 text-xs text-muted-foreground">
         ตัวเลขนี้เป็นแนวทางเริ่มต้นจาก{" "}
-        <Link href="/articles/setup-betta-tank" className="underline underline-offset-4 hover:text-betta">
+        <Link href="/articles/setup-betta-tank" className="underline underline-offset-4 hover:text-link">
           คู่มือจัดตู้
         </Link>{" "}
         · คำนวณในเบราว์เซอร์ของคุณเอง ไม่มีการส่งหรือเก็บข้อมูล

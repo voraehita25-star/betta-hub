@@ -37,10 +37,10 @@ export default async function DevReportsPage({
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
-      <h1 className="font-heading text-3xl font-semibold tracking-tight">คำแจ้งจากผู้ใช้ (dev)</h1>
+      <h1 className="font-heading text-3xl font-semibold">คำแจ้งจากผู้ใช้ (dev)</h1>
 
       {!devConfigured() ? (
-        <p className="mt-6 rounded-xl border border-destructive/40 bg-destructive/10 px-5 py-4 text-sm">
+        <p className="mt-6 rounded-sm border border-destructive/40 bg-warn-surface px-5 py-4 text-sm">
           ยังไม่ได้ตั้งค่า <code>DEV_REPORTS_TOKEN</code> — ตั้งใน environment variables ก่อนจึงจะเปิดหน้านี้ได้
         </p>
       ) : !(await isDevAuthed()) ? (
@@ -51,7 +51,7 @@ export default async function DevReportsPage({
             type="password"
             name="token"
             autoComplete="off"
-            className="mt-2 w-full rounded-lg border border-input bg-background px-4 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 w-full rounded-sm border border-input bg-background px-4 py-2.5"
           />
           {sp.e && (
             <p role="alert" className="mt-2 text-sm text-destructive">
@@ -60,7 +60,7 @@ export default async function DevReportsPage({
           )}
           <button
             type="submit"
-            className="mt-4 rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-colors hover:bg-primary"
+            className="mt-4 rounded-sm bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-colors hover:bg-link"
           >
             เข้าสู่ระบบ
           </button>
@@ -83,7 +83,7 @@ async function DevReportsTable() {
         </form>
       </div>
       {!reportsConfigured() ? (
-        <p className="mt-6 rounded-xl border border-destructive/40 bg-destructive/10 px-5 py-4 text-sm">
+        <p className="mt-6 rounded-sm border border-destructive/40 bg-warn-surface px-5 py-4 text-sm">
           ยังไม่ได้ต่อ Vercel Blob store (<code>BLOB_READ_WRITE_TOKEN</code>) — ต่อใน Storage → Blob ก่อนจึงจะเก็บ/อ่านคำแจ้งได้
         </p>
       ) : (
@@ -101,22 +101,22 @@ async function ReportsList() {
       <p className="mt-4 text-sm text-muted-foreground">ทั้งหมด {reports.length} รายการ</p>
 
       {reports.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-border bg-card/50 px-5 py-8 text-center text-sm text-muted-foreground">
+        <p className="mt-8 rounded-sm border border-border bg-background px-5 py-8 text-center text-sm text-muted-foreground">
           ยังไม่มีคำแจ้ง
         </p>
       ) : (
         <ul className="mt-6 space-y-3">
           {reports.map((r) => (
-            <li key={r.id} className="rounded-xl border border-border bg-card p-4">
+            <li key={r.id} className="rounded-sm border border-border bg-background p-4">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                <span className="rounded-full bg-betta/15 px-2.5 py-0.5 text-xs font-medium text-betta">
+                <span className="rounded-sm bg-betta/15 px-2.5 py-0.5 text-xs font-medium text-betta">
                   {REASON_LABEL[r.reason] ?? r.reason}
                 </span>
                 <span className="font-medium text-foreground">{r.productName}</span>
                 <span className="text-muted-foreground">· {fmt(r.createdAt)}</span>
               </div>
               {r.note && (
-                <p className="mt-2 whitespace-pre-wrap text-sm text-foreground/85">{r.note}</p>
+                <p className="mt-2 whitespace-pre-wrap text-sm text-foreground">{r.note}</p>
               )}
               <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
                 <span>{r.pageUrl}</span>

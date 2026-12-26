@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { trirong, anuphan } from "@/app/fonts";
+import { bodyFont, headingFont } from "@/app/fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -11,24 +11,24 @@ import { getSiteUrl } from "@/lib/site";
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
-// theme-color ของแถบ browser บนมือถือ = สี --background (oklch(0.163 0.013 240)) แปลงเป็น hex
-export const viewport: Viewport = { themeColor: "#090f13" };
+// theme-color ของแถบ browser บนมือถือ = สี --background
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "BettaHub — คู่มือและรีวิวเรื่องปลากัด ตู้ปลา และอุปกรณ์",
+    default: "BettaHub สารานุกรมปลากัด สายพันธุ์ การเลี้ยง โรค และอุปกรณ์",
     template: "%s · BettaHub",
   },
   description:
-    "แหล่งรวมความรู้เรื่องปลากัด การจัดตู้ปลา เครื่องกรอง และอุปกรณ์เลี้ยงปลา คู่มือมือใหม่ รีวิวสินค้าจากการใช้จริง พร้อมแนะนำของดีคุ้มราคา",
+    "ข้อมูลปลากัดภาษาไทยแบบละเอียด ประวัติ สายพันธุ์ การจัดตู้ คุณภาพน้ำ อาหาร โรค และการเพาะพันธุ์ มีแหล่งอ้างอิงท้ายทุกบทความ",
   keywords: ["ปลากัด", "ตู้ปลา", "เครื่องกรอง", "เลี้ยงปลากัด", "อุปกรณ์ตู้ปลา", "ปลาสวยงาม"],
   openGraph: {
     type: "website",
     locale: "th_TH",
     url: "/",
-    title: "BettaHub — ครบเรื่องปลากัด ตู้ปลา และอุปกรณ์",
-    description: "คู่มือเลี้ยงปลากัดสำหรับมือใหม่ + รีวิวอุปกรณ์ตู้ปลาคุ้มราคา",
+    title: "BettaHub สารานุกรมปลากัด",
+    description: "ข้อมูลปลากัดภาษาไทยแบบละเอียด มีแหล่งอ้างอิงท้ายทุกบทความ",
     siteName: "BettaHub",
     images: [
       {
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
         // ตรงกับไฟล์จริง public/images/hero.jpg (1800×1200, 3:2) — เดิมประกาศ 1200×630 ไม่ตรง ทำให้ crawler ครอป/ย่อเพี้ยน
         width: 1800,
         height: 1200,
-        alt: "BettaHub — ครบเรื่องปลากัด ตู้ปลา และอุปกรณ์",
+        alt: "BettaHub สารานุกรมปลากัด",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BettaHub — ครบเรื่องปลากัด ตู้ปลา และอุปกรณ์",
-    description: "คู่มือเลี้ยงปลากัดสำหรับมือใหม่ + รีวิวอุปกรณ์ตู้ปลาคุ้มราคา",
+    title: "BettaHub สารานุกรมปลากัด",
+    description: "ข้อมูลปลากัดภาษาไทยแบบละเอียด มีแหล่งอ้างอิงท้ายทุกบทความ",
     images: ["/images/hero.jpg"],
   },
   verification: {
@@ -58,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" className={`${trirong.variable} ${anuphan.variable}`}>
+    <html lang="th" className={`${bodyFont.variable} ${headingFont.variable}`}>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <a
           href="#main"

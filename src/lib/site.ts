@@ -30,6 +30,8 @@ const IMAGE_DIMS: Record<string, { w: number; h: number }> = {
   "/images/betta-blue.jpg": { w: 1100, h: 733 },
   "/images/filter.jpg": { w: 1100, h: 732 },
   "/images/betta-white.jpg": { w: 1100, h: 733 },
+  "/images/breeds/halfmoon.jpg": { w: 960, h: 540 },
+  "/images/breeds/plakat.jpg": { w: 960, h: 540 },
 };
 
 /** ขนาดจริงของรูป (ถ้ารู้) สำหรับใส่ใน og:image / schema.org ImageObject */

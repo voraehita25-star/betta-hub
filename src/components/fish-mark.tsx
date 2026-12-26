@@ -11,7 +11,7 @@ export function FishMark({ className = "" }: { className?: string }) {
         fill="currentColor"
         opacity="0.55"
       />
-      <circle cx="9" cy="13" r="1.6" fill="var(--paper)" />
+      <circle cx="9" cy="13" r="1.6" fill="var(--background)" />
     </svg>
   );
 }

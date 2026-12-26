@@ -79,7 +79,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
         ref={openerRef}
         onClick={() => setOpen(true)}
         aria-label="ดูรูปขนาดใหญ่"
-        className="group/zoom relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-xl bg-white ring-1 ring-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-betta"
+        className="group/zoom relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-sm bg-white ring-1 ring-foreground/10"
       >
         {images.map((img, i) => (
           <Image
@@ -118,10 +118,10 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
               onFocus={() => setActive(i)}
               aria-pressed={i === active}
               aria-label={`ดูรูปขนาด ${img.label ?? String(i + 1)}`}
-              className="group flex flex-col items-center gap-1 rounded-md p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex flex-col items-center gap-1 rounded-sm p-0.5"
             >
               <span
-                className={`relative block h-12 w-10 overflow-hidden rounded-md bg-white ring-1 transition-colors ${
+                className={`relative block h-12 w-10 overflow-hidden rounded-sm bg-white ring-1 transition-colors ${
                   i === active ? "ring-betta" : "ring-foreground/10 group-hover:ring-foreground/30"
                 }`}
               >
@@ -160,7 +160,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                 alt={current.alt}
                 fill
                 sizes="(max-width: 768px) 90vw, 42rem"
-                className="rounded-xl bg-white object-contain p-4"
+                className="rounded-sm bg-white object-contain p-4"
               />
 
               {/* ปุ่มปิด */}
@@ -169,7 +169,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                 type="button"
                 onClick={closeLightbox}
                 aria-label="ปิด"
-                className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background shadow-lg ring-1 ring-black/10 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-betta"
+                className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background shadow-lg ring-1 ring-black/10 transition-transform hover:scale-105"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -183,7 +183,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                     type="button"
                     onClick={prev}
                     aria-label="รูปก่อนหน้า"
-                    className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-foreground/80 text-background transition-colors hover:bg-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-betta"
+                    className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-foreground/80 text-background transition-colors hover:bg-foreground"
                   >
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -193,7 +193,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                     type="button"
                     onClick={next}
                     aria-label="รูปถัดไป"
-                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-foreground/80 text-background transition-colors hover:bg-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-betta"
+                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-foreground/80 text-background transition-colors hover:bg-foreground"
                   >
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />

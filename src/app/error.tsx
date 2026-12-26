@@ -17,8 +17,8 @@ export default function Error({
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-5 py-20 text-center">
-      <p className="font-heading text-5xl font-semibold tracking-tight text-betta">อ๊ะ!</p>
-      <h1 className="mt-4 font-heading text-2xl font-semibold tracking-tight">
+      <p className="font-heading text-5xl font-semibold text-betta">อ๊ะ!</p>
+      <h1 className="mt-4 font-heading text-2xl font-semibold">
         เปิดส่วนนี้ไม่สำเร็จ
       </h1>
       <p className="mt-3 max-w-md text-sm text-muted-foreground">
@@ -26,7 +26,7 @@ export default function Error({
       </p>
       <button
         onClick={() => unstable_retry()}
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-primary"
+        className="mt-8 button"
       >
         ลองอีกครั้ง
       </button>

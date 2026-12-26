@@ -8,7 +8,7 @@
 //   4) วางลิงก์ที่ได้ลงในช่อง url ของ key นั้น
 //
 // ปล่อย url เป็น undefined ไว้ก่อนได้ — GearPick จะขึ้นสถานะ "กำลังคัดรุ่นที่แนะนำ" ให้เองอย่างซื่อสัตย์
-// อย่าใส่ลิงก์ที่ยังไม่ได้ทดสอบ/ไม่ได้ใช้จริง เพื่อรักษาจุดยืน "แนะนำเฉพาะของที่เชื่อว่าดีจริง"
+// ของที่คัดจากสเปกและหน้าร้านโดยยังไม่ได้ลองใช้ ต้องบอกไว้ในการ์ด (label="คัดจากสเปก ยังไม่ได้ลองใช้")
 
 export type AffiliatePick = {
   /** ป้ายอ้างอิงภายในว่า key นี้คือสินค้าอะไร — ไม่ถูกแสดงผล (ข้อความจริงมาจาก GearPick ในบทความ) */
@@ -40,9 +40,31 @@ export const AFFILIATE: Record<string, AffiliatePick> = {
     name: "Hikari Betta Bio-Gold (อาหารปลากัดพรีเมียมจากญี่ปุ่น)",
     url: "https://s.shopee.co.th/4AxoN6pHzK",
   },
-  // เพิ่ม key อื่นได้ตามต้องการ เช่น:
-  // "water-conditioner": { name: "น้ำยาปรับสภาพน้ำ (ดีคลอรีน)", url: undefined },
-  // "mini-heater": { name: "ฮีตเตอร์เล็ก + เทอร์โมมิเตอร์", url: undefined },
+  // sub-id ในรายงาน Shopee รับแค่ a-z 0-9 key ด้านล่างจึงตรงกับ sub-id ที่ตัดขีดออก (เช่น waterconditioner)
+  "tank-12-inch": {
+    name: "ตู้นาโนหน้าโค้ง Crystal Clear 12 นิ้ว (30×19×21 ซม.)",
+    url: "https://s.shopee.co.th/1gLF9yb60t",
+  },
+  "water-conditioner": {
+    name: "Seachem Prime (น้ำยาปรับสภาพน้ำ)",
+    url: "https://s.shopee.co.th/8AYitYI8Tn",
+  },
+  "ammonia-test": {
+    name: "ชุดตรวจแอมโมเนีย AQUA PRO",
+    url: "https://s.shopee.co.th/3VmtLR5y9z",
+  },
+  thermometer: {
+    name: "เทอร์โมมิเตอร์ดิจิทัลสายจุ่ม All About Pet",
+    url: "https://s.shopee.co.th/AUwdgDzpjd",
+  },
+  "check-valve": {
+    name: "เช็ควาล์วพลาสติก สาย 4 มม. (10 ตัว)",
+    url: "https://s.shopee.co.th/1W1oxWati0",
+  },
+  siphon: {
+    name: "สายดูดน้ำแบบบีบ ขนาดเล็ก 8 มม.",
+    url: "https://s.shopee.co.th/70MlVchnDm",
+  },
 };
 
 // Build-time guard: ลิงก์ทุกตัวต้องเป็น https:// (กัน mixed-content / javascript:/ data: ที่อาจหลุดมา)

@@ -32,8 +32,8 @@ export function BackToTop() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       onClick={() => window.scrollTo({ top: 0 })}
-      className={`fixed bottom-6 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-lg backdrop-blur transition-all duration-300 hover:bg-muted hover:text-betta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:right-8 ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+      className={`fixed bottom-6 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-sm border border-border bg-background text-foreground transition-opacity hover:text-link sm:right-8 ${
+        visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
       <svg
