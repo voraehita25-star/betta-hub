@@ -15,7 +15,7 @@ export const metadata = buildArticleMetadata(
   "เทียบเครื่องกรองแต่ละแบบสำหรับตู้ปลากัด วิธีลดแรงน้ำ และของที่ต้องซื้อพร้อมราคา",
 );
 
-const SOURCES = [ILLINOIS_VET, AQUARIUM_COOP_SPONGE, UF_AMMONIA, IFAS, RSPCA] as const;
+const SOURCES = [UF_AMMONIA, IFAS, ILLINOIS_VET, RSPCA, AQUARIUM_COOP_SPONGE] as const;
 
 const Cite = createCite(SOURCES);
 
@@ -84,7 +84,7 @@ export default function Article() {
       <h2 id="gear">ชุดกรองฟองน้ำที่ต้องซื้อ</h2>
       <p>
         ต้องมีสามชิ้นถึงจะทำงาน คือตัวกรอง ปั๊มลม และสาย ถ้าวางปั๊มต่ำกว่าขอบตู้ต้องเพิ่มเช็ควาล์วอีกตัว
-        ราคาสามชิ้นแรกเป็นของเดือนมิถุนายน 2026
+        ราคาสามชิ้นแรกเป็นของเดือนมิถุนายน 2569
       </p>
       <GearPick
         label="ตัวกรอง"

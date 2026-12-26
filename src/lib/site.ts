@@ -25,13 +25,26 @@ const IMAGE_DIMS: Record<string, { w: number; h: number }> = {
   "/images/hero.jpg": { w: 1800, h: 1200 },
   "/images/tank.jpg": { w: 1100, h: 733 },
   "/images/betta-red.jpg": { w: 1100, h: 880 },
-  "/images/aquarium.jpg": { w: 1100, h: 686 },
   "/images/care.jpg": { w: 1100, h: 731 },
-  "/images/betta-blue.jpg": { w: 1100, h: 733 },
   "/images/filter.jpg": { w: 1100, h: 732 },
-  "/images/betta-white.jpg": { w: 1100, h: 733 },
-  "/images/breeds/halfmoon.jpg": { w: 960, h: 540 },
-  "/images/breeds/plakat.jpg": { w: 960, h: 540 },
+  "/images/photos/at-surface.jpg": { w: 1200, h: 900 },
+  "/images/photos/clamped-fins.jpg": { w: 838, h: 558 },
+  "/images/photos/imbellis-male.jpg": { w: 1200, h: 900 },
+  "/images/photos/smaragdina-pair.jpg": { w: 598, h: 398 },
+  "/images/photos/simplex-male.jpg": { w: 1200, h: 595 },
+  "/images/photos/rice-field.jpg": { w: 1200, h: 800 },
+  "/images/photos/breeding-farm.jpg": { w: 1200, h: 900 },
+  "/images/photos/spawning.jpg": { w: 1200, h: 960 },
+  "/images/photos/male-bubble-nest.jpg": { w: 1200, h: 900 },
+  "/images/photos/fry-bubble-nest.jpg": { w: 1200, h: 900 },
+  "/images/photos/female-stripes.jpg": { w: 800, h: 600 },
+  "/images/photos/velvet.jpg": { w: 1200, h: 900 },
+  "/images/photos/white-spot.jpg": { w: 640, h: 457 },
+  "/images/photos/filter-damage.jpg": { w: 1200, h: 912 },
+  "/images/photos/eating.jpg": { w: 1200, h: 793 },
+  "/images/photos/dried-bloodworms.jpg": { w: 1001, h: 1000 },
+  "/images/photos/marble-plakat.jpg": { w: 603, h: 573 },
+  "/images/photos/gravel-siphon.jpg": { w: 975, h: 1200 },
 };
 
 /** ขนาดจริงของรูป (ถ้ารู้) สำหรับใส่ใน og:image / schema.org ImageObject */
@@ -39,7 +52,7 @@ export function imageDims(path: string): { w: number; h: number } | undefined {
   return IMAGE_DIMS[path];
 }
 
-const TH_MONTHS = [
+export const TH_MONTHS = [
   "มกราคม",
   "กุมภาพันธ์",
   "มีนาคม",
@@ -54,11 +67,16 @@ const TH_MONTHS = [
   "ธันวาคม",
 ];
 
-/** แปลงวันที่ ISO (YYYY-MM-DD) เป็นรูปแบบไทย เช่น "18 มิถุนายน 2026" (คงปีคริสต์ศักราชตามข้อมูล) */
+/** พ.ศ. = ค.ศ. + 543 */
+const BUDDHIST_ERA_OFFSET = 543;
+
+export const toBuddhistYear = (year: number): number => year + BUDDHIST_ERA_OFFSET;
+
+/** แปลงวันที่ ISO (YYYY-MM-DD) เป็นรูปแบบไทย เช่น "18 มิถุนายน 2569" ให้ตรงกับปี พ.ศ. ในเนื้อหา */
 export function formatThaiDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   // fail-safe: ถ้า input ว่าง/เพี้ยน คืน iso ดิบแทนการ emit "undefined NaN" (กันวันที่จาก CMS ในอนาคต)
   if (!y || !m || !d || m < 1 || m > 12) return iso;
   const month = TH_MONTHS[m - 1] ?? "";
-  return `${d} ${month} ${y}`;
+  return `${d} ${month} ${toBuddhistYear(y)}`;
 }

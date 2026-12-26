@@ -42,7 +42,7 @@ const smallTankSaving = MAIN_TANK.baht - SMALL_TANK_BAHT;
 
 const toRow = ({ name, baht }: BudgetItem) => [name, baht] as const;
 
-const SOURCES = [RSPCA, MERCK_ENVIRONMENT, UF_AMMONIA] as const;
+const SOURCES = [MERCK_ENVIRONMENT, UF_AMMONIA, RSPCA] as const;
 
 const Cite = createCite(SOURCES);
 
@@ -58,7 +58,7 @@ const TOC: readonly TocItem[] = [
 const FAQ = [
   {
     q: "เลี้ยงปลากัด 1 ตัวใช้งบเริ่มต้นเท่าไหร่?",
-    a: `ตู้ น้ำยาปรับสภาพน้ำ อาหาร และเทอร์โมมิเตอร์รวมราว ${coreTotal} บาท ถ้าเพิ่มชุดกรองฟองน้ำจะเป็นราว ${fullTotal} บาท ยังไม่รวมตัวปลา ค่าส่ง และฝาตู้ (ราคาปี 2026)`,
+    a: `ตู้ น้ำยาปรับสภาพน้ำ อาหาร และเทอร์โมมิเตอร์รวมราว ${coreTotal} บาท ถ้าเพิ่มชุดกรองฟองน้ำจะเป็นราว ${fullTotal} บาท ยังไม่รวมตัวปลา ค่าส่ง และฝาตู้ (ราคาปี 2569)`,
   },
   {
     q: "ปั๊มลมตู้ปลาเปิดทั้งวันกินไฟเท่าไหร่?",
@@ -82,6 +82,7 @@ export default function Article() {
       <DataTable
         caption="อุปกรณ์หลักสำหรับปลากัด 1 ตัว"
         columns={["รายการ", "บาท"]}
+        numericColumns={["บาท"]}
         rows={[
           ...CORE_ITEMS.map(toRow),
           ["รวมชุดไม่มีกรอง", <strong key="core">{coreTotal}</strong>],
@@ -90,7 +91,7 @@ export default function Article() {
         ]}
       />
       <p>
-        ปั๊มลม กรอง สายลม และอาหารเป็นราคาเดือนมิถุนายน 2026 ที่เหลือเป็นราคาเดือนธันวาคม 2026
+        ปั๊มลม กรอง สายลม และอาหารเป็นราคาเดือนมิถุนายน 2569 ที่เหลือเป็นราคาเดือนธันวาคม 2569
         ดูราคาล่าสุดที่หน้าร้านก่อนสั่ง ค่าส่งของตู้กระจกมักแพงกว่าของชิ้นอื่น
       </p>
       <p>
@@ -100,7 +101,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="เทอร์โมมิเตอร์และน้ำยาปรับสภาพน้ำ"
-        price="35 บาท และเริ่มที่ 215 บาท (ธันวาคม 2026)"
+        price="35 บาท และเริ่มที่ 215 บาท (ธันวาคม 2569)"
         links={[
           { label: "ดูเทอร์โมมิเตอร์", key: "thermometer" },
           { label: "ดูน้ำยาปรับสภาพน้ำ", key: "water-conditioner" },
@@ -110,8 +111,9 @@ export default function Article() {
 
       <h2 id="extras">ของเสริมที่ควรเผื่องบ</h2>
       <DataTable
-        caption="ของเสริมและราคา (ธันวาคม 2026)"
+        caption="ของเสริมและราคา (ธันวาคม 2569)"
         columns={["รายการ", "บาท", "ซื้อเมื่อไหร่"]}
+        numericColumns={["บาท"]}
         rows={[
           ["สายดูดน้ำขนาดเล็ก", 165, "ภายในเดือนแรก"],
           [
@@ -135,7 +137,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="ของที่ซื้อตามทีหลังได้"
-        price="165 บาท และ 671 บาท (ธันวาคม 2026)"
+        price="165 บาท และ 671 บาท (ธันวาคม 2569)"
         links={[
           { label: "ดูสายดูดน้ำ", key: "siphon" },
           { label: "ดูชุดตรวจแอมโมเนีย", key: "ammonia-test" },
@@ -151,7 +153,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="ตู้กระจก Crystal Clear Nano 12 นิ้ว"
-        price={`${MAIN_TANK.baht} บาท (ธันวาคม 2026)`}
+        price={`${MAIN_TANK.baht} บาท (ธันวาคม 2569)`}
         why="ขนาด 30×19×21 ซม. จุเต็มตู้ราว 12 ลิตร เป็นใบที่เราใช้คิดงบในตารางข้างบน"
         points={["ร้านรับประกันแตกระหว่างส่ง และรั่วซึม 1 ปี"]}
         affiliateKey="tank-12-inch"
@@ -160,7 +162,7 @@ export default function Article() {
       <GearPick
         label="ตู้สำหรับพื้นที่จำกัด"
         name="ตู้ปลานาโนหน้าโค้ง 10 นิ้ว"
-        price={`${SMALL_TANK_BAHT} บาท (มิถุนายน 2026)`}
+        price={`${SMALL_TANK_BAHT} บาท (มิถุนายน 2569)`}
         image="/images/products/nano-tank-10inch.png"
         imageAlt="ตู้ปลานาโนกระจกใส 10 นิ้ว มุมหน้าโค้ง ขนาด 26x17x19 ซม."
         links={[{ label: "เช็กราคาตู้", key: "betta-tank-5l" }]}

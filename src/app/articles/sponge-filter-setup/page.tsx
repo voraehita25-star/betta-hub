@@ -3,6 +3,7 @@ import { getArticleOrThrow, buildArticleMetadata } from "@/lib/content";
 import { ArticleLayout } from "@/components/article-layout";
 import { Callout, GearPick, SPEC_ONLY_LABEL } from "@/components/article-ui";
 import { createCite } from "@/components/citations";
+import { SpongeFilterDiagram } from "@/components/sponge-filter-diagram";
 import { AQUARIUM_COOP_SPONGE, RSPCA, UF_AMMONIA } from "@/lib/sources";
 import type { TocItem } from "@/components/toc-nav";
 
@@ -75,7 +76,7 @@ export default function Article() {
           { label: "ดูปั๊มลม", key: "air-pump" },
           { label: "ดูสายลม", key: "air-line" },
         ]}
-        why="กรอง XY-2835 ราคา 45 บาท ปั๊มลม SOBO SB-348 ราคา 220 บาท และสาย 4/6 มม. เมตรละ 22 บาท (ราคาเมื่อมิถุนายน 2026)"
+        why="กรอง XY-2835 ราคา 45 บาท ปั๊มลม SOBO SB-348 ราคา 220 บาท และสาย 4/6 มม. เมตรละ 22 บาท (ราคาเมื่อมิถุนายน 2569)"
         points={[
           "XY-2835 สำหรับตู้ไม่เกิน 40 ลิตร ตู้ใหญ่กว่านั้นดู XY-2836 (ไม่เกิน 80 ลิตร)",
           "ปั๊มมีทางลมออก 2 ทาง ปรับแรงได้ 2 ระดับ",
@@ -85,7 +86,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="เช็ควาล์วสำหรับสายลม 4 มม. (10 ตัว)"
-        price="54 บาท (ธันวาคม 2026)"
+        price="54 บาท (ธันวาคม 2569)"
         why="ใช้ตัวเดียว ที่เหลือเก็บไว้เปลี่ยน วาล์วเสื่อมได้ตามเวลา เป่าเช็กเป็นระยะแล้วเปลี่ยนเมื่อเป่าย้อนผ่าน"
         points={["ลูกศรบนตัววาล์วชี้ไปทางตู้ ตามหน้าร้าน"]}
         affiliateKey="check-valve"
@@ -93,6 +94,7 @@ export default function Article() {
       <p>อีกชิ้นที่ควรมีคือวาล์วหรี่ลม หาได้ตามร้านตู้ปลา เพราะระดับต่ำของปั๊มอาจยังแรงไปสำหรับตู้เล็ก</p>
 
       <h2 id="steps">ขั้นตอนการต่อ</h2>
+      <SpongeFilterDiagram />
       <ol>
         <li>ประกอบฐาน แกนกรอง และฟองน้ำเข้าด้วยกัน</li>
         <li>จุ่มกรองลงในตู้ แล้วบีบฟองน้ำใต้น้ำหลายๆ ครั้งจนไม่มีฟองอากาศออกมา ไม่อย่างนั้นกรองจะลอย</li>

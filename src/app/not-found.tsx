@@ -1,55 +1,31 @@
 import Link from "next/link";
-import { FishMark } from "@/components/fish-mark";
+import { keepWords } from "@/components/keep-words";
 import { articles } from "@/lib/content";
 
 // Server Component — render อยู่ใน root layout จึงได้ header/footer/ฟอนต์/ธีมมาเอง
 // และยังรับ URL ที่ไม่ตรง route ใดๆ ของทั้งเว็บด้วย
 export default function NotFound() {
   return (
-    <section className="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center sm:px-8 sm:py-32">
-      <span className="text-betta">
-        <FishMark className="h-16 w-24" />
-      </span>
-      <p className="mt-6 font-heading text-6xl font-semibold text-betta">404</p>
-      <h1 className="mt-3 font-heading text-3xl font-semibold sm:text-4xl">
-        ไม่พบหน้านี้
-      </h1>
-      <p className="mt-4 max-w-md text-muted-foreground">
-        ดูเหมือนปลาตัวนี้จะว่ายหนีไปแล้ว หน้าที่คุณกำลังหาอาจถูกย้าย เปลี่ยนชื่อ
-        หรือไม่เคยมีอยู่ ลองกลับไปเริ่มที่หน้าแรก หรืออ่านคู่มือด้านล่างได้เลย
+    <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
+      <p className="text-muted-foreground">404</p>
+      <h1 className="mt-1 text-3xl leading-snug font-bold sm:text-[2.6rem]">ไม่พบหน้านี้</h1>
+      <p className="mt-4 text-lg leading-relaxed">
+        หน้าที่คุณเปิดอาจถูกย้าย เปลี่ยนชื่อ หรือพิมพ์ที่อยู่ผิด เลือกอ่านจากรายการนี้แทนได้
       </p>
-
-      <Link
-        href="/"
-        className="mt-8 button"
-      >
-        <span aria-hidden>←</span> กลับหน้าแรก
+      <ul className="mt-6 space-y-2.5">
+        {articles
+          .filter((a) => a.available)
+          .map((a) => (
+            <li key={a.slug}>
+              <Link href={`/articles/${a.slug}`} className="link">
+                {keepWords(a.title)}
+              </Link>
+            </li>
+          ))}
+      </ul>
+      <Link href="/" className="button mt-8">
+        กลับหน้าแรก
       </Link>
-
-      <div className="mt-14 w-full border-t border-border pt-8">
-        <h2 className="font-heading text-sm font-semibold text-muted-foreground">
-          หรืออ่านคู่มือเหล่านี้
-        </h2>
-        <ul className="mx-auto mt-5 grid max-w-xl gap-2 text-left sm:grid-cols-2">
-          {articles
-            .filter((a) => a.available)
-            .map((a) => (
-              <li key={a.slug}>
-                <Link
-                  href={`/articles/${a.slug}`}
-                  className="group flex items-center gap-2 rounded-sm border border-border bg-background px-4 py-3 text-sm transition-colors hover:border-betta/50"
-                >
-                  <span aria-hidden className="text-betta">
-                    →
-                  </span>
-                  <span className="font-medium leading-snug transition-colors group-hover:text-link">
-                    {a.title}
-                  </span>
-                </Link>
-              </li>
-            ))}
-        </ul>
-      </div>
     </section>
   );
 }

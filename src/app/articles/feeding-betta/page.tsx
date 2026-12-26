@@ -4,6 +4,7 @@ import { ArticleLayout, type Fact } from "@/components/article-layout";
 import { Callout, GearPick } from "@/components/article-ui";
 import { createCite } from "@/components/citations";
 import { DataTable } from "@/components/data-table";
+import { Figure } from "@/components/figure";
 import { FISHBASE_SPLENDENS, IFAS, ILLINOIS_VET, RSPCA, UF_AMMONIA } from "@/lib/sources";
 import type { TocItem } from "@/components/toc-nav";
 
@@ -15,7 +16,7 @@ export const metadata = buildArticleMetadata(
   "ปลากัดกินอะไร ให้เท่าไร บ่อยแค่ไหน และทำอย่างไรเมื่อท้องอืดหรือต้องไม่อยู่บ้านหลายวัน",
 );
 
-const SOURCES = [RSPCA, ILLINOIS_VET, IFAS, FISHBASE_SPLENDENS, UF_AMMONIA] as const;
+const SOURCES = [FISHBASE_SPLENDENS, ILLINOIS_VET, IFAS, RSPCA, UF_AMMONIA] as const;
 
 const Cite = createCite(SOURCES);
 
@@ -86,6 +87,11 @@ export default function Article() {
           ["อาหารปลาทอง ข้าว ขนมปัง", "ไม่ควร", "โปรตีนต่ำและทำน้ำเสีย"],
         ]}
       />
+      <Figure
+        src="/images/photos/dried-bloodworms.jpg"
+        alt="หนอนแดงอบแห้งสีน้ำตาลแดงกองเล็กๆ บนพื้นขาว"
+        caption="หนอนแดงอบแห้ง แช่น้ำให้นิ่มก่อนให้"
+      />
       <p>
         ของสดเป็นของเสริม มหาวิทยาลัยอิลลินอยให้หนอนแดงและไรทะเลเป็นของว่างแต่พอดี
         <Cite id="illinois-vet" />
@@ -94,7 +100,7 @@ export default function Article() {
         label="อาหารหลัก"
         name="Hikari Betta Bio-Gold"
         affiliateKey="betta-pellets"
-        price="65 บาท (2.5 ก.) · 195 บาท (20 ก.) เมื่อมิถุนายน 2026"
+        price="65 บาท (2.5 ก.) · 195 บาท (20 ก.) เมื่อมิถุนายน 2569"
         images={[
           {
             src: "/images/products/hikari-betta-bio-gold.png",

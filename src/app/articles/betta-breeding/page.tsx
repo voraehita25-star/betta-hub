@@ -4,6 +4,7 @@ import { ArticleLayout, type Fact } from "@/components/article-layout";
 import { Callout } from "@/components/article-ui";
 import { createCite } from "@/components/citations";
 import { DataTable } from "@/components/data-table";
+import { Figure } from "@/components/figure";
 import { CLARK_SHEN, IFAS, KARUN, KWON, MONVISES, PLEEGING, USFWS } from "@/lib/sources";
 import type { TocItem } from "@/components/toc-nav";
 
@@ -16,39 +17,39 @@ export const metadata = buildArticleMetadata(
 );
 
 const SOURCES = [
-  {
-    id: "encyc-breeding",
-    title: "ปลากัด: การเพาะพันธุ์ปลากัด (เล่ม 30)",
-    publisher: "สารานุกรมไทยสำหรับเยาวชนฯ",
-    url: "https://saranukromthai.or.th/oldchild/2950",
-  },
-  KARUN,
   IFAS,
-  {
-    id: "tha-sala",
-    title: "แนวทางส่งเสริมการเพาะพันธุ์ปลากัดสวยงามของชุมชนบ้านท่าสูง (2564)",
-    publisher: "วารสาร มจร เพชรบุรีปริทรรศน์",
-    url: "https://eportfolio.nstru.ac.th/pic/academy/21554148.pdf",
-  },
-  MONVISES,
-  PLEEGING,
   {
     id: "palmiotti-2023",
     title: "Genetic manipulation of betta fish (Palmiotti และคณะ, 2023)",
     publisher: "PubMed Central",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9948955",
   },
+  MONVISES,
+  {
+    id: "encyc-breeding",
+    title: "ปลากัด: การเพาะพันธุ์ปลากัด (เล่ม 30)",
+    publisher: "สารานุกรมไทยสำหรับเยาวชนฯ",
+    url: "https://saranukromthai.or.th/oldchild/2950",
+  },
+  {
+    id: "iwata-2021",
+    title: "Timing of isolation from an enriched environment (Iwata และคณะ, 2021)",
+    publisher: "BMC Zoology",
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10127351/",
+  },
+  KARUN,
+  {
+    id: "tha-sala",
+    title: "แนวทางส่งเสริมการเพาะพันธุ์ปลากัดสวยงามของชุมชนบ้านท่าสูง (2564)",
+    publisher: "วารสาร มจร เพชรบุรีปริทรรศน์",
+    url: "https://eportfolio.nstru.ac.th/pic/academy/21554148.pdf",
+  },
+  PLEEGING,
   {
     id: "behera-2011",
     title: "Embryonic and larval development of Betta splendens (Behera และคณะ, 2011)",
     publisher: "Journal of Experimental Zoology India",
     url: "https://connectjournals.com/file_full_text/2545500H_1-7.pdf",
-  },
-  {
-    id: "silva-2016",
-    title: "Development of the digestive tract in first feeding larvae (Silva และคณะ, 2016)",
-    publisher: "Journal of Applied Ichthyology",
-    url: "https://repositorio.unesp.br/entities/publication/21aed323-517c-4b8a-8e56-c352e8025585/full",
   },
   {
     id: "mendez-2017",
@@ -57,10 +58,10 @@ const SOURCES = [
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5555888/",
   },
   {
-    id: "iwata-2021",
-    title: "Timing of isolation from an enriched environment (Iwata และคณะ, 2021)",
-    publisher: "BMC Zoology",
-    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10127351/",
+    id: "silva-2016",
+    title: "Development of the digestive tract in first feeding larvae (Silva และคณะ, 2016)",
+    publisher: "Journal of Applied Ichthyology",
+    url: "https://repositorio.unesp.br/entities/publication/21aed323-517c-4b8a-8e56-c352e8025585/full",
   },
   CLARK_SHEN,
   KWON,
@@ -131,6 +132,11 @@ export default function Article() {
       </p>
 
       <h2 id="pair">เลือกพ่อแม่พันธุ์</h2>
+      <Figure
+        src="/images/photos/female-stripes.jpg"
+        alt="ปลากัดตัวเมียสีน้ำตาลแดง มีลายแนวตั้งสีอ่อนพาดลำตัว"
+        caption="ตัวเมียที่มีลายพาดขวางลำตัว สัญญาณหนึ่งว่าพร้อมผสม"
+      />
       <p>
         ปลากัดวางไข่ได้ตั้งแต่อายุราว 3 เดือน แต่พ่อแม่พันธุ์ควรอายุ 5–6 เดือนขึ้นไป
         <Cite id="encyc-breeding" /> งานวิจัยที่ดูการเจริญพันธุ์ตามอายุได้ผลใกล้กัน คือ 2 เดือนยังไม่พร้อม 4 เดือนเริ่มพร้อม
@@ -259,6 +265,11 @@ export default function Article() {
           ["1 เดือน", "ยาวราว 1 ซม.", <Cite key="d" id="encyc-breeding" />],
           ["2 เดือน", "ยาวราว 3 ซม.", <Cite key="e" id="encyc-breeding" />],
         ]}
+      />
+      <Figure
+        src="/images/photos/fry-bubble-nest.jpg"
+        alt="ฟองหวอดระยะใกล้ มีจุดดำเล็กๆ ของลูกปลาอยู่ในฟอง"
+        caption="ลูกปลาในหวอด จุดดำเล็กๆ ที่ขอบล่างของฟองคือลูกปลา"
       />
       <p>
         อวัยวะช่วยหายใจ (labyrinth organ) ไม่ได้มีมาแต่เกิด แต่งานวิจัยยังไม่ตรงกันว่าเริ่มใช้ได้เมื่อไหร่

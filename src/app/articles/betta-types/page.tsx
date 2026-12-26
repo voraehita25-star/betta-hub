@@ -5,6 +5,7 @@ import { Callout } from "@/components/article-ui";
 import { Breed } from "@/components/betta-breeds";
 import { createCite } from "@/components/citations";
 import { DataTable } from "@/components/data-table";
+import { Figure } from "@/components/figure";
 import { KARUN, KWON, OLDFIELD, RSPCA, ZHANG } from "@/lib/sources";
 import type { TocItem } from "@/components/toc-nav";
 
@@ -17,17 +18,31 @@ export const metadata = buildArticleMetadata(
 );
 
 const SOURCES = [
+  KWON,
   {
     id: "encyc-types",
     title: "ปลากัด: ประเภทของปลากัด (เล่ม 30)",
     publisher: "สารานุกรมไทยสำหรับเยาวชนฯ",
     url: "https://saranukromthai.or.th/oldchild/2946",
   },
+  ZHANG,
   {
-    id: "encyc-strains",
-    title: "ปลากัด: การพัฒนาสายพันธุ์ (เล่ม 30)",
-    publisher: "สารานุกรมไทยสำหรับเยาวชนฯ",
-    url: "https://saranukromthai.or.th/oldchild/2947",
+    id: "ibc-2021",
+    title: "IBC Exhibition Standards 2021 (สำเนาที่ผู้อื่นเผยแพร่)",
+    publisher: "International Betta Congress",
+    url: "https://pdfcoffee.com/ibc-exhibition-standards-2021-pdf-free.html",
+  },
+  {
+    id: "wang-2021",
+    title: "Genomic Basis of Striking Fin Shapes and Colors in the Fighting Fish (Wang และคณะ, 2021)",
+    publisher: "Molecular Biology and Evolution",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8321530",
+  },
+  {
+    id: "wu-library",
+    title: "ปลากัด",
+    publisher: "ศูนย์บรรณสารฯ มหาวิทยาลัยวลัยลักษณ์",
+    url: "https://library.wu.ac.th/nst_localinfo/fighting-fish/",
   },
   {
     id: "encyc-colours",
@@ -36,24 +51,10 @@ const SOURCES = [
     url: "https://saranukromthai.or.th/oldchild/2948",
   },
   {
-    id: "ibc-2021",
-    title: "IBC Exhibition Standards 2021 (สำเนาที่ผู้อื่นเผยแพร่)",
-    publisher: "International Betta Congress",
-    url: "https://pdfcoffee.com/ibc-exhibition-standards-2021-pdf-free.html",
-  },
-  ZHANG,
-  {
-    id: "wang-2021",
-    title: "Genomic Basis of Striking Fin Shapes and Colors in the Fighting Fish (Wang และคณะ, 2021)",
-    publisher: "Molecular Biology and Evolution",
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8321530",
-  },
-  KWON,
-  {
-    id: "wu-library",
-    title: "ปลากัด",
-    publisher: "ศูนย์บรรณสารฯ มหาวิทยาลัยวลัยลักษณ์",
-    url: "https://library.wu.ac.th/nst_localinfo/fighting-fish/",
+    id: "encyc-strains",
+    title: "ปลากัด: การพัฒนาสายพันธุ์ (เล่ม 30)",
+    publisher: "สารานุกรมไทยสำหรับเยาวชนฯ",
+    url: "https://saranukromthai.or.th/oldchild/2947",
   },
   KARUN,
   RSPCA,
@@ -120,6 +121,10 @@ export default function Article() {
       </p>
 
       <h2 id="fin-types">ทรงหางและครีบ</h2>
+      <p>
+        ชื่อที่ร้านใช้บอกทรงหางหรือขนาดครีบ ปลาตัวเดียวจึงมีหลายชื่อซ้อนกันได้ เช่น ฮาล์ฟมูนหูช้าง
+        ภาพของแต่ละทรงเป็นตัวอย่างเพียงตัวเดียว สีในภาพไม่เกี่ยวกับชื่อทรง
+      </p>
       <Breed
         id="veiltail"
         name="ปลากัดจีน หรือหางย้วย (Veiltail)"
@@ -325,6 +330,11 @@ export default function Article() {
             "สีเปลี่ยนตามมุมแสง",
           ],
         ]}
+      />
+      <Figure
+        src="/images/photos/marble-plakat.jpg"
+        alt="ปลากัดครีบสั้น หัวและลำตัวสีเนื้อสลับแดงและเขียวฟ้า ครีบดำลายฟ้า"
+        caption="ปลากัดครีบสั้นลายมาร์เบิล สีทึบหายไปเป็นหย่อมที่หัวและลำตัว"
       />
       <p>
         สีซีดลงกะทันหันมักมาจากความเครียด น้ำไม่ดี หรืออุณหภูมิเปลี่ยน ส่วนปลาลายมาร์เบิลสีเปลี่ยนเองได้เมื่อโต

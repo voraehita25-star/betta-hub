@@ -4,6 +4,7 @@ import { ArticleLayout, type Fact } from "@/components/article-layout";
 import { Callout } from "@/components/article-ui";
 import { createCite } from "@/components/citations";
 import { DataTable } from "@/components/data-table";
+import { Figure } from "@/components/figure";
 import { FISHBASE_SPLENDENS, KOWASUPAT_2014, KWON, MONVISES, ONEP_2020, PANIJPAN_2020 } from "@/lib/sources";
 import type { TocItem } from "@/components/toc-nav";
 
@@ -16,11 +17,23 @@ export const metadata = buildArticleMetadata(
 );
 
 const SOURCES = [
+  {
+    id: "prukudom-2026",
+    title: "ปลากัดป่าก่อหวอดและอมไข่ในไทย (Prukudom และคณะ, 2026)",
+    publisher: "Animals",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896975/",
+  },
   PANIJPAN_2020,
+  {
+    id: "phylogeography-2019",
+    title: "Phylogeography of Betta and Trichopsis (Laosinchai และ Panijpan, 2019)",
+    publisher: "วารสารองค์การพิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ",
+    url: "https://journal.nsm.or.th/sites/default/files/2023-10/05-Phylogeography%20of%20Betta%20and%20Trichopsis.pdf",
+  },
   KOWASUPAT_2014,
-  KWON,
-  MONVISES,
   FISHBASE_SPLENDENS,
+  ONEP_2020,
+  MONVISES,
   {
     id: "fishbase-imbellis",
     title: "Betta imbellis",
@@ -46,29 +59,16 @@ const SOURCES = [
     url: "https://www.mdpi.com/2076-2615/15/19/2820",
   },
   {
-    id: "siamorientalis-2012",
-    title: "Betta siamorientalis, a new species (Kowasupat และคณะ, 2012)",
-    publisher: "Vertebrate Zoology",
-    url: "https://vertebrate-zoology.arphahub.com/article/31398/",
-  },
-  ONEP_2020,
-  {
     id: "onep-2005",
     title: "Thailand Red Data: Fishes (2005)",
     publisher: "สำนักงานนโยบายและแผนทรัพยากรธรรมชาติและสิ่งแวดล้อม",
     url: "https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V16.pdf",
   },
   {
-    id: "phylogeography-2019",
-    title: "Phylogeography of Betta and Trichopsis (Laosinchai และ Panijpan, 2019)",
-    publisher: "วารสารองค์การพิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ",
-    url: "https://journal.nsm.or.th/sites/default/files/2023-10/05-Phylogeography%20of%20Betta%20and%20Trichopsis.pdf",
-  },
-  {
-    id: "prukudom-2026",
-    title: "ปลากัดป่าก่อหวอดและอมไข่ในไทย (Prukudom และคณะ, 2026)",
-    publisher: "Animals",
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896975/",
+    id: "siamorientalis-2012",
+    title: "Betta siamorientalis, a new species (Kowasupat และคณะ, 2012)",
+    publisher: "Vertebrate Zoology",
+    url: "https://vertebrate-zoology.arphahub.com/article/31398/",
   },
   {
     id: "mouthbrooder-dna-2014",
@@ -82,6 +82,7 @@ const SOURCES = [
     publisher: "IUCN",
     url: "https://iucn.org/node/44261",
   },
+  KWON,
 ] as const;
 
 const Cite = createCite(SOURCES);
@@ -125,7 +126,7 @@ export default function Article() {
     <ArticleLayout article={article} toc={TOC} facts={FACTS} sources={SOURCES} faq={FAQ}>
       <p>
         คำว่าปลากัดป่าในไทยหมายถึงปลาหลายชนิด ไม่ใช่ปลากัดบ้านที่หลุดไปอยู่ในคลอง แต่ละชนิดมีถิ่นของตัวเอง
-        และแยกได้ถ้ารู้ว่าต้องมองตรงไหน ภาพประกอบหน้านี้เป็นปลากัดหม้อเลี้ยงครีบสั้น เรายังไม่มีภาพปลาป่าแท้ที่ใช้ได้อย่างถูกต้อง
+        และแยกได้ถ้ารู้ว่าต้องมองตรงไหน
       </p>
 
       <h2 id="two-groups">ก่อหวอดกับอมไข่</h2>
@@ -144,42 +145,42 @@ export default function Article() {
       <p>ดูตัวผู้ที่กางเหงือกเต็มที่ในแสงธรรมชาติ ตัวเมียและปลาที่เครียดสีซีดจนแยกแทบไม่ได้</p>
       <DataTable
         caption="ปลากัดก่อหวอด 5 ชนิดในไทย"
-        columns={["ชนิด", "แก้ม", "หาง", "ตัว", "ความยาว"]}
+        columns={["ชนิด", "แก้ม", "หาง", "ตัว", "ยาว (ซม.)"]}
         rows={[
           [
             "ภาคกลาง (splendens)",
             "แถบแดงสองขีด",
             "แดงตั้งแต่ครึ่งหนึ่ง",
             "น้ำตาลเข้ม เงาน้อย",
-            "3.7–4 ซม.",
+            "3.7–4",
           ],
           [
             "ภาคใต้ (imbellis)",
             "แถบเขียวอมฟ้าสองขีด",
             "วงเสี้ยวแดงขอบดำบาง แดงไม่ถึง 20%",
             "น้ำตาลเข้ม เงาชัด",
-            "2.7–3 ซม.",
+            "2.7–3",
           ],
           [
             "บางคล้า (siamorientalis)",
             "แถบแดงสองขีด",
             "เหมือนชนิดภาคใต้",
             "ดำ เงาชัด",
-            "2.7–3 ซม.",
+            "2.7–3",
           ],
           [
             "มหาชัย (mahachaiensis)",
             "แถบเขียวอมฟ้า 2–3 ขีด",
             "ไม่มีแดง มีลายแฉกและจุดดำ",
             "ดำ เงามาก",
-            "3.7–4 ซม.",
+            "3.7–4",
           ],
           [
             "อีสาน (smaragdina)",
             "เกล็ดเขียวเต็มแผ่นปิดเหงือก",
             "ไม่มีแดง มีจุด",
             "น้ำตาลเข้ม",
-            "3.7–4 ซม.",
+            "3.7–4",
           ],
         ]}
       />
@@ -214,6 +215,11 @@ export default function Article() {
       </p>
 
       <h2 id="smaragdina">ปลากัดอีสาน</h2>
+      <Figure
+        src="/images/photos/smaragdina-pair.jpg"
+        alt="ปลากัดอีสานสองตัว ลำตัวแดงเข้ม มีเกล็ดเขียวเรียงเป็นแถว"
+        caption="ปลากัดอีสาน (Betta smaragdina) คู่หนึ่ง เกล็ดเขียวขึ้นถึงแผ่นปิดเหงือก"
+      />
       <p>
         <em>Betta smaragdina</em> เกล็ดเขียวเหมือนมรกตทั้งแก้มและตัว พบใน 19 จาก 20 จังหวัดอีสาน
         <Cite id="kowasupat-2014" /> และกาญจนบุรีตอนใต้
@@ -281,6 +287,11 @@ export default function Article() {
         และ <em>apollon</em> กับ <em>ferox</em> ใกล้กันมาก แต่ผู้วิจัยขอข้อมูลเพิ่มก่อนสรุป
         <Cite id="mouthbrooder-dna-2014" />
       </p>
+      <Figure
+        src="/images/photos/simplex-male.jpg"
+        alt="ปลากัดกระบี่ตัวสีน้ำตาลแดง ครีบก้นและหางมีขอบดำ"
+        caption="ปลากัดกระบี่ (Betta simplex) รุ่นลูกที่เพาะในที่เลี้ยง"
+      />
       <p>
         ปลากัดกระบี่อยู่ในลำธารและแอ่งน้ำแถบเขาหินปูนของกระบี่จังหวัดเดียวในโลก ภัยหลักคือการเปลี่ยนที่ดิน
         การท่องเที่ยว และการจับไปขาย

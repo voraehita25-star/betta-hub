@@ -14,7 +14,7 @@ export const metadata = buildArticleMetadata(
   "จะจัดตู้ปลากัด ควรใช้ตู้ขนาดเท่าไหร่ ต้องมีกรองไหม ต้องมีอะไรบ้าง มือใหม่อ่านหน้านี้จบแล้วเริ่มได้เลย มีวิธีเตรียมน้ำ รายการของที่ต้องซื้อ และเรื่องที่ห้ามทำกับปลากัด",
 );
 
-const SOURCES = [RSPCA, ILLINOIS_VET, OLDFIELD, CLARK_SHEN, IFAS, UF_AMMONIA, MERCK_ENVIRONMENT] as const;
+const SOURCES = [IFAS, RSPCA, ILLINOIS_VET, OLDFIELD, CLARK_SHEN, MERCK_ENVIRONMENT, UF_AMMONIA] as const;
 
 const Cite = createCite(SOURCES);
 
@@ -103,7 +103,7 @@ export default function Article() {
         ]}
       />
       <p>
-        งานปี 2024 ลองย้ายตัวผู้ 8 ตัวไปอยู่ภาชนะต่างขนาด ในโหลครึ่งลิตรปลาว่ายน้อยลงชัดเจน
+        งานปี 2567 ลองย้ายตัวผู้ 8 ตัวไปอยู่ภาชนะต่างขนาด ในโหลครึ่งลิตรปลาว่ายน้อยลงชัดเจน
         ส่วนตู้ 10 ลิตรกับ 208 ลิตรไม่ต่างกัน
         <Cite id="oldfield-2024" /> ตู้ 10 ลิตรจึงเป็นจุดเริ่มที่สมเหตุผล ส่วนข้อดีของตู้ใหญ่กว่านั้นคือน้ำเสียช้าและอุณหภูมิแกว่งน้อยกว่า
       </p>
@@ -113,7 +113,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="ตู้กระจก Crystal Clear Nano 12 นิ้ว"
-        price="422 บาท (ธันวาคม 2026)"
+        price="422 บาท (ธันวาคม 2569)"
         why="ขนาด 30×19×21 ซม. จุเต็มตู้ราว 12 ลิตร เว้นขอบบนและใส่กรวดแล้วเหลือน้ำจริงราว 8–9 ลิตร ความจุตู้ผ่านเกณฑ์ 10 ลิตรแบบพอดีๆ ถ้ามีที่วางให้ขยับไปทาง 20 ลิตร"
         points={[
           "กระจกหนา 3–4 มม. ถามร้านเรื่องฝาก่อนสั่ง ถ้าไม่มีให้เตรียมแผ่นอะคริลิกเจาะรูไว้",
@@ -125,7 +125,7 @@ export default function Article() {
         label="ถ้ามีที่วางจำกัดจริงๆ"
         name="ตู้ปลานาโนหน้าโค้ง 10 นิ้ว"
         affiliateKey="betta-tank-5l"
-        price="350 บาท (มิถุนายน 2026)"
+        price="350 บาท (มิถุนายน 2569)"
         image="/images/products/nano-tank-10inch.png"
         imageAlt="ตู้ปลานาโนกระจกใส 10 นิ้ว มุมหน้าโค้ง ขนาด 26x17x19 ซม."
         why="ขนาด 26×17×19 ซม. จุเต็มตู้ราว 8.4 ลิตร เล็กกว่าเกณฑ์ ต้องเปลี่ยนน้ำถี่กว่าตู้ 12 นิ้ว ราคาต่างกันแค่ 72 บาท ถ้าวางใบใหญ่ได้ให้เลือกใบใหญ่"
@@ -162,7 +162,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="Seachem Prime น้ำยาปรับสภาพน้ำ"
-        price="เริ่มที่ 215 บาท ขวด 50 มล. (ธันวาคม 2026)"
+        price="เริ่มที่ 215 บาท ขวด 50 มล. (ธันวาคม 2569)"
         why="ฉลากระบุว่าจัดการได้ทั้งคลอรีน คลอรามีน และแอมโมเนีย ใช้ 5 มล. ต่อน้ำใหม่ 200 ลิตร ตู้ 10 ลิตรใช้แค่ 0.25 มล. จึงควรมีไซริงค์ 1 มล. ไว้ตวง"
         affiliateKey="water-conditioner"
       />
@@ -173,7 +173,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="เทอร์โมมิเตอร์ดิจิทัลสายจุ่ม All About Pet"
-        price="35 บาท (ธันวาคม 2026)"
+        price="35 บาท (ธันวาคม 2569)"
         why="จออยู่นอกตู้ หย่อนเฉพาะสายลงน้ำ วัดไว้สักสองสามวันก่อนใส่ปลา จะรู้ว่าต้องซื้อฮีตเตอร์หรือไม่ต้องซื้อเลย"
         affiliateKey="thermometer"
       />
@@ -192,7 +192,7 @@ export default function Article() {
         label="ของแนะนำ"
         name="กรองฟองน้ำ XINYOU (XY Series)"
         affiliateKey="sponge-filter"
-        price="45–85 บาท ตามขนาด (มิถุนายน 2026)"
+        price="45–85 บาท ตามขนาด (มิถุนายน 2569)"
         image="/images/products/sponge-filter-xy2835.png"
         imageAlt="กรองฟองน้ำ XINYOU XY-2835 สำหรับตู้ปลากัด"
         why="ตู้ 10–12 ลิตรใช้รุ่นเล็กสุด XY-2835 ก็พอ ต้องซื้อปั๊มลมกับสายลมเพิ่ม ตัวกรองทำงานเองไม่ได้"

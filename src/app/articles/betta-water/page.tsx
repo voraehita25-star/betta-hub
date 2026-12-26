@@ -4,6 +4,7 @@ import { ArticleLayout, type Fact } from "@/components/article-layout";
 import { Callout, GearPick, SPEC_ONLY_LABEL } from "@/components/article-ui";
 import { createCite } from "@/components/citations";
 import { DataTable } from "@/components/data-table";
+import { Figure } from "@/components/figure";
 import {
   CHEWY_TEMPERATURE,
   FISHBASE_SPLENDENS,
@@ -30,13 +31,14 @@ export const metadata = buildArticleMetadata(
 
 const SOURCES = [
   UF_AMMONIA,
-  MERCK_ENVIRONMENT,
-  MERCK_AQUARIUM,
-  MERCK_HAZARDS,
   RSPCA,
-  IFAS,
-  ILLINOIS_VET,
+  MERCK_HAZARDS,
+  MERCK_ENVIRONMENT,
   FISHBASE_SPLENDENS,
+  MERCK_AQUARIUM,
+  ILLINOIS_VET,
+  IFAS,
+  CHEWY_TEMPERATURE,
   {
     id: "thai-parasites-2025",
     title: "Parasitic and Bacterial Pathogens in Ornamental and Wild Siamese Fighting Fish (Manklinniam และคณะ, 2025)",
@@ -76,7 +78,6 @@ const SOURCES = [
   SRAC_MYCOBACTERIA,
   UF_ICH,
   ZUANON,
-  CHEWY_TEMPERATURE,
 ] as const;
 
 const Cite = createCite(SOURCES);
@@ -280,7 +281,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="เทอร์โมมิเตอร์ดิจิทัลสายจุ่ม All About Pet"
-        price="35 บาท (ธันวาคม 2026)"
+        price="35 บาท (ธันวาคม 2569)"
         why="วัดก่อนซื้อฮีตเตอร์เสมอ ตัวนี้จออยู่นอกตู้ หย่อนเฉพาะสายลงน้ำ จึงอ่านได้โดยไม่ต้องเปิดฝา"
         points={[
           "สายยาว 1 เมตร คลาดเคลื่อน ±1°C ตามหน้าร้าน",
@@ -343,7 +344,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="Seachem Prime น้ำยาปรับสภาพน้ำ"
-        price="เริ่มที่ 215 บาท ขวด 50 มล. (ธันวาคม 2026)"
+        price="เริ่มที่ 215 บาท ขวด 50 มล. (ธันวาคม 2569)"
         why="ฉลากระบุว่าจัดการได้ทั้งคลอรีน คลอรามีน และแอมโมเนีย เหมาะกับคนที่ไม่มีที่พักน้ำหรือต้องเปลี่ยนน้ำด่วน"
         points={[
           "ฉลากให้ใช้ 5 มล. ต่อน้ำใหม่ 200 ลิตร เท่ากับ 0.25 มล. ต่อ 10 ลิตร ใช้ไซริงค์ 1 มล. ตวงจะแม่นกว่าฝาขวด",
@@ -353,6 +354,11 @@ export default function Article() {
       />
 
       <h2 id="changes">เปลี่ยนน้ำเท่าไหร่ บ่อยแค่ไหน</h2>
+      <Figure
+        src="/images/photos/gravel-siphon.jpg"
+        alt="สายยางใสขดเป็นวงกับหัวดูดพลาสติกสีเขียวปลายกว้าง"
+        caption="สายดูดน้ำกับหัวดูดก้นตู้ จ่อหัวที่กรวดแล้วน้ำจะพาขี้ปลาออกมาด้วย"
+      />
       <p>
         RSPCA แนะนำ 10–25% ทุกสัปดาห์
         <Cite id="rspca" /> เราให้มากกว่านั้น คือ 25–50% ต่อสัปดาห์สำหรับตู้มีกรอง และถี่กว่านั้นถ้าไม่มี
@@ -372,7 +378,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="สายดูดน้ำแบบบีบ ขนาดเล็ก สาย 8 มม."
-        price="165 บาท (ธันวาคม 2026)"
+        price="165 บาท (ธันวาคม 2569)"
         why="บีบลูกยางให้น้ำเริ่มไหลแทนการใช้ปากดูด ซึ่งทำให้น้ำตู้เข้าปากได้ สายเล็กดูดช้ากว่าสายใหญ่ ในตู้เล็กจึงหยุดได้ทันก่อนน้ำลดมากเกิน"
         points={["มีแบบ A หนึ่งท่อ และแบบ B สองท่อ ตู้เล็กเลือกแบบหนึ่งท่อก็พอ"]}
         affiliateKey="siphon"
@@ -392,7 +398,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="ชุดตรวจแอมโมเนีย AQUA PRO"
-        price="671 บาท (ธันวาคม 2026)"
+        price="671 บาท (ธันวาคม 2569)"
         why="ตรวจได้ 150 ครั้งตามฉลาก ตกครั้งละไม่ถึง 5 บาท ใช้น้ำตัวอย่าง 5 มล. รอ 3 นาทีแล้วเทียบสี"
         points={[
           "อ่านแอมโมเนียรวม ช่วง 0–10 ppm ใช้คู่กับตาราง pH ข้างบน",

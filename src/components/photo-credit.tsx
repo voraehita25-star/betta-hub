@@ -6,7 +6,15 @@ export function PhotoCredit({ src }: { src: string }) {
   if (!credit) return null;
   return (
     <span className="block text-xs text-muted-foreground">
-      ภาพ: {credit.author},{" "}
+      ภาพ:{" "}
+      {credit.sourceUrl ? (
+        <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {credit.author}
+        </a>
+      ) : (
+        credit.author
+      )}
+      ,{" "}
       {credit.licenseUrl ? (
         <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">
           {credit.license}

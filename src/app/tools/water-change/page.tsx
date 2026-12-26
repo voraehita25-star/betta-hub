@@ -70,7 +70,8 @@ export default function WaterChangePage() {
       <section className="article-prose mt-12">
         <h2 id="how">ตัวเลขนี้มาจากไหน</h2>
         <p>
-          25–50% ต่อสัปดาห์เป็นค่าที่เราเลือกใช้กับตู้เล็ก มากกว่าที่ RSPCA ออสเตรเลียแนะนำไว้ 10–25%
+          25–50% ต่อสัปดาห์เป็นค่าที่เราเลือกใช้กับตู้เล็ก มากกว่าที่ RSPCA ออสเตรเลียแนะนำไว้{" "}
+          <span className="whitespace-nowrap">10–25%</span>{" "}
           เพราะตู้เล็กสะสมของเสียเร็วกว่า ถ้ามีชุดตรวจแอมโมเนียให้เชื่อผลตรวจก่อนตัวเลขบนหน้านี้
           เหตุผลทั้งหมดอยู่ใน <Link href="/articles/betta-water#changes">เปลี่ยนน้ำเท่าไหร่ บ่อยแค่ไหน</Link>
         </p>
@@ -78,7 +79,7 @@ export default function WaterChangePage() {
         <GearPick
           label={SPEC_ONLY_LABEL}
           name="สายดูดน้ำขนาดเล็ก และน้ำยา Seachem Prime"
-          price="165 บาท และเริ่มที่ 215 บาท (ธันวาคม 2026)"
+          price="165 บาท และเริ่มที่ 215 บาท (ธันวาคม 2569)"
           links={[
             { label: "ดูสายดูดน้ำ", key: "siphon" },
             { label: "ดูน้ำยาปรับสภาพน้ำ", key: "water-conditioner" },
