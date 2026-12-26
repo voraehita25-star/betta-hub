@@ -1,6 +1,6 @@
 export const SITE_NAME = "BettaHub";
-// ผู้ดูแล/ผู้เขียนเว็บ (บุคคลคนเดียวตามจุดยืน honesty — ไม่ใช่องค์กร) ใช้ใน JSON-LD author/publisher
-export const SITE_AUTHOR = "ผู้ดูแล BettaHub";
+// นามแฝงของผู้ดูแลเว็บ (บุคคลคนเดียว ไม่ใช่องค์กร) ใช้ในหน้า /about และ JSON-LD author/publisher
+export const SITE_AUTHOR = "หวอด";
 
 // อ่านโดเมนจาก env เพื่อแยก dev / preview / prod
 // ลำดับความสำคัญ: ค่าที่ตั้งเองชัดเจน > โดเมน preview ของ Vercel > localhost (dev)
