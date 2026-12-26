@@ -108,7 +108,7 @@ export function ReportLink({ productName }: { productName: string }) {
       {open && (
         <div
           id={panelId}
-          className="absolute left-0 top-7 z-30 w-72 rounded-xl border border-border bg-card p-4 text-left shadow-lg"
+          className="absolute left-0 top-7 z-30 w-72 rounded-sm border border-border bg-background p-4 text-left shadow-lg"
         >
           {status === "ok" ? (
             <div role="status" aria-live="polite">
@@ -124,7 +124,7 @@ export function ReportLink({ productName }: { productName: string }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <p className="text-xs font-medium text-foreground/80">
+              <p className="text-xs font-medium text-foreground">
                 แจ้งปัญหาเกี่ยวกับ &ldquo;{productName}&rdquo;
               </p>
 
@@ -155,7 +155,7 @@ export function ReportLink({ productName }: { productName: string }) {
                   onChange={(e) => setNote(e.target.value)}
                   maxLength={500}
                   rows={2}
-                  className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="mt-1 w-full rounded-sm border border-input bg-background px-3 py-2 text-sm"
                 />
                 <span className="mt-1 block text-[0.68rem] text-muted-foreground">
                   อย่าใส่ข้อมูลส่วนตัว (อีเมล/เบอร์/ชื่อ) ในช่องนี้
@@ -176,7 +176,7 @@ export function ReportLink({ productName }: { productName: string }) {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="rounded-full bg-betta px-4 py-1.5 text-xs font-medium text-betta-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="rounded-sm bg-betta px-4 py-1.5 text-xs font-medium text-betta-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {status === "sending" ? "กำลังส่ง…" : "ส่งคำแจ้ง"}
                 </button>

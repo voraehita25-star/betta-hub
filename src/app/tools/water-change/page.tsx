@@ -4,14 +4,15 @@ import { getSiteUrl } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumb } from "@/components/breadcrumb";
+import { GearPick, SPEC_ONLY_LABEL } from "@/components/article-ui";
 import { WaterChangeTool } from "@/components/water-change-tool";
 
-const OG_DESC = "คำนวณปริมาณน้ำที่ควรเปลี่ยนต่อสัปดาห์สำหรับตู้ปลากัด จากขนาดตู้และจำนวนปลา";
+const OG_DESC = "คำนวณปริมาณน้ำที่ควรเปลี่ยนต่อสัปดาห์สำหรับตู้ปลากัดจากขนาดตู้";
 
 export const metadata: Metadata = {
   title: "เครื่องคำนวณเปลี่ยนน้ำตู้ปลากัด",
   description:
-    "คำนวณปริมาณน้ำที่ควรเปลี่ยนต่อสัปดาห์สำหรับตู้ปลากัด (25–50% ของปริมาตร) จากขนาดตู้และจำนวนปลา ทำงานในเบราว์เซอร์ของคุณเอง ไม่เก็บข้อมูล",
+    "คำนวณปริมาณน้ำที่ควรเปลี่ยนต่อสัปดาห์สำหรับตู้ปลากัด (25–50% ของปริมาตร) จากขนาดตู้ ทำงานในเบราว์เซอร์ของคุณเอง ไม่เก็บข้อมูล",
   alternates: { canonical: "/tools/water-change" },
   openGraph: {
     type: "website",
@@ -54,34 +55,42 @@ export default function WaterChangePage() {
         }}
       />
       <Breadcrumb current="เครื่องมือ" />
-      <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h1 className="mt-6 font-heading text-3xl leading-snug font-bold sm:text-[2.6rem]">
         เครื่องคำนวณเปลี่ยนน้ำ
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-4 text-lg leading-relaxed">
         ใส่ปริมาตรตู้เป็นลิตร หรือถ้าไม่รู้ว่าตู้จุน้ำเท่าไร ก็วัดขนาดตู้ (ยาว×กว้าง×สูง) เป็นนิ้วหรือเซนติเมตรได้
-        แล้วดูว่าควรเปลี่ยนน้ำสัปดาห์ละประมาณเท่าไร — อิงแนวทาง 25–50% ต่อสัปดาห์จาก
-        <Link href="/articles/setup-betta-tank" className="text-primary underline underline-offset-4">
-          คู่มือจัดตู้
-        </Link>
+        แล้วดูว่าควรเปลี่ยนน้ำสัปดาห์ละประมาณเท่าไร
       </p>
 
       <div className="mt-8">
         <WaterChangeTool />
       </div>
 
-      <div className="mt-10 rounded-xl border border-border bg-muted/40 px-6 py-5 text-sm leading-relaxed text-muted-foreground">
-        <strong className="text-foreground/80">ทำไมต้องเปลี่ยนน้ำ:</strong>{" "}
-        น้ำสะอาดคือหัวใจของการเลี้ยงปลากัด การเปลี่ยนน้ำบางส่วนสม่ำเสมอช่วยคุมของเสียโดยไม่ช็อกปลา
-        อ่านวิธีปรับสภาพน้ำและจัดตู้แบบละเอียดได้ใน
-        <Link href="/articles/setup-betta-tank" className="text-primary underline underline-offset-4">
-          {" "}
-          คู่มือจัดตู้ปลากัด
-        </Link>{" "}
-        และ
-        <Link href="/articles/best-betta-filters" className="text-primary underline underline-offset-4">
-          คู่มือเครื่องกรอง
-        </Link>
-      </div>
+      <section className="article-prose mt-12">
+        <h2 id="how">ตัวเลขนี้มาจากไหน</h2>
+        <p>
+          25–50% ต่อสัปดาห์เป็นค่าที่เราเลือกใช้กับตู้เล็ก มากกว่าที่ RSPCA ออสเตรเลียแนะนำไว้ 10–25%
+          เพราะตู้เล็กสะสมของเสียเร็วกว่า ถ้ามีชุดตรวจแอมโมเนียให้เชื่อผลตรวจก่อนตัวเลขบนหน้านี้
+          เหตุผลทั้งหมดอยู่ใน <Link href="/articles/betta-water#changes">เปลี่ยนน้ำเท่าไหร่ บ่อยแค่ไหน</Link>
+        </p>
+        <h2 id="gear">ของที่ใช้ตอนเปลี่ยนน้ำ</h2>
+        <GearPick
+          label={SPEC_ONLY_LABEL}
+          name="สายดูดน้ำขนาดเล็ก และน้ำยา Seachem Prime"
+          price="165 บาท และเริ่มที่ 215 บาท (ธันวาคม 2026)"
+          links={[
+            { label: "ดูสายดูดน้ำ", key: "siphon" },
+            { label: "ดูน้ำยาปรับสภาพน้ำ", key: "water-conditioner" },
+          ]}
+          why="สายดูดเอาขี้ปลาออกจากก้นตู้พร้อมน้ำเก่า ส่วนน้ำยาใช้เมื่อไม่มีที่พักน้ำประปา 1–2 วัน"
+          points={["น้ำยาใช้ตามปริมาณน้ำใหม่ที่เติม ฉลากให้ 5 มล. ต่อ 200 ลิตร เท่ากับ 0.25 มล. ต่อ 10 ลิตร"]}
+        />
+        <p>
+          ยังไม่มีตู้ ดู <Link href="/articles/setup-betta-tank">วิธีจัดตู้ปลากัด</Link> หรือเลือกกรองที่{" "}
+          <Link href="/articles/best-betta-filters">เครื่องกรองสำหรับตู้ปลากัด</Link>
+        </p>
+      </section>
     </div>
   );
 }

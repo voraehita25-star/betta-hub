@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { SITE_NAME, imageDims } from "@/lib/site";
 
-export type Category = {
-  index: string;
-  name: string;
-  desc: string;
-  image: string;
-  href: string;
-};
+/** หมวดของสารบัญ เรียงตามลำดับที่แสดงบนหน้าแรก หน้าบทความทั้งหมด และ footer */
+export const CATEGORIES = [
+  "รู้จักปลากัด",
+  "ตู้และน้ำ",
+  "อาหารและงบ",
+  "สุขภาพ",
+  "เพาะพันธุ์",
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
 
 export type Article = {
   slug: string;
-  category: string;
+  category: Category;
   title: string;
   excerpt: string;
   image: string;
@@ -22,142 +25,191 @@ export type Article = {
   /** วันที่แก้ไขล่าสุด (YYYY-MM-DD) — ใส่เมื่อแก้เนื้อหาบทความเดิม เพื่อให้ dateModified ใน JSON-LD สดจริง; ไม่ใส่ = ใช้ date */
   updated?: string;
   author: string;
+  /** slug ของหน้าที่ควรอ่านต่อ — แสดงท้ายบทความ */
+  related: readonly string[];
   /** true = มีหน้าบทความจริงให้คลิกอ่าน */
   available: boolean;
 };
 
-export type GalleryItem = {
-  src: string;
-  alt: string;
-};
-
-export const categories: Category[] = [
-  {
-    index: "01",
-    name: "ปลากัด",
-    desc: "สายพันธุ์ การเลือกตัว นิสัย และพื้นฐานการเลี้ยง",
-    image: "/images/betta-red.jpg",
-    href: "/articles/betta-types",
-  },
-  {
-    index: "02",
-    name: "ตู้ปลา",
-    desc: "ขนาดที่เหมาะ การจัดตู้ และของแต่งสวยๆ",
-    image: "/images/tank.jpg",
-    href: "/articles/setup-betta-tank",
-  },
-  {
-    index: "03",
-    name: "เครื่องกรอง & น้ำ",
-    desc: "ระบบกรอง การปรับสภาพน้ำ ให้ปลาอยู่สบาย",
-    image: "/images/aquarium.jpg",
-    href: "/articles/best-betta-filters",
-  },
-  {
-    index: "04",
-    name: "อาหาร & การดูแล",
-    desc: "ให้อาหารถูกวิธี ป้องกันโรค และดูแลรายวัน",
-    image: "/images/care.jpg",
-    href: "/articles/feeding-betta",
-  },
-];
-
 export const articles: Article[] = [
   {
+    slug: "betta-splendens",
+    category: "รู้จักปลากัด",
+    title: "ปลากัดไทย (Betta splendens) ประวัติ ชีววิทยา และถิ่นกำเนิด",
+    excerpt:
+      "ปลากัดบ้านมาจากปลาป่าชนิดไหน หายใจจากอากาศได้อย่างไร อยู่ในธรรมชาติแบบไหน และกลายเป็นสัตว์น้ำประจำชาติเมื่อไหร่",
+    image: "/images/hero.jpg",
+    imageAlt: "ครีบหางและลำตัวของปลากัดสีแดงในระยะใกล้",
+    readMin: 9,
+    date: "2026-12-26",
+    author: "ผู้ดูแล BettaHub",
+    related: ["wild-bettas", "betta-types", "betta-breeding"],
+    available: true,
+  },
+  {
+    slug: "wild-bettas",
+    category: "รู้จักปลากัด",
+    title: "ปลากัดป่าของไทย มีกี่ชนิด ดูอย่างไร",
+    excerpt:
+      "ปลากัดภาคกลาง ภาคใต้ อีสาน มหาชัย และบางคล้า ต่างกันที่แก้ม เกล็ด และหาง พร้อมถิ่นที่พบและสถานะการอนุรักษ์",
+    image: "/images/breeds/plakat.jpg",
+    imageAlt: "ปลากัดหม้อเลี้ยงครีบสั้น รูปร่างใกล้ปลาป่ากว่าพันธุ์ครีบยาว",
+    readMin: 8,
+    date: "2026-12-26",
+    author: "ผู้ดูแล BettaHub",
+    related: ["betta-splendens", "betta-types", "betta-breeding"],
+    available: true,
+  },
+  {
+    slug: "betta-water",
+    category: "ตู้และน้ำ",
+    title: "คุณภาพน้ำสำหรับปลากัด แอมโมเนีย คลอรีน pH และอุณหภูมิ",
+    excerpt:
+      "ของเสียในตู้เปลี่ยนรูปอย่างไร ตู้ใหม่ต้องรอนานแค่ไหน น้ำประปาต้องพักหรือใส่น้ำยา และค่าไหนที่ควรรีบเปลี่ยนน้ำ",
+    image: "/images/aquarium.jpg",
+    imageAlt: "ปลากัดสีแดงเข้มว่ายในตู้กระจกทรงสูงน้ำใส",
+    readMin: 13,
+    date: "2026-12-26",
+    author: "ผู้ดูแล BettaHub",
+    related: ["setup-betta-tank", "best-betta-filters", "betta-diseases"],
+    available: true,
+  },
+  {
+    slug: "betta-diseases",
+    category: "สุขภาพ",
+    title: "โรคปลากัดที่พบบ่อย อาการ สาเหตุ และการดูแล",
+    excerpt:
+      "จุดขาว สนิม ครีบเปื่อย ท้องมาน ถุงลม และวัณโรคปลา ดูจากอาการอะไร ทำอะไรเองได้ และอะไรที่ต้องให้สัตวแพทย์ตรวจ",
+    image: "/images/betta-blue.jpg",
+    imageAlt: "ปลากัดสีน้ำเงินครีบพลิ้ว พื้นหลังสีดำ",
+    readMin: 14,
+    date: "2026-12-26",
+    author: "ผู้ดูแล BettaHub",
+    related: ["betta-not-eating", "betta-water", "feeding-betta"],
+    available: true,
+  },
+  {
+    slug: "betta-breeding",
+    category: "เพาะพันธุ์",
+    title: "การเพาะพันธุ์ปลากัด ตั้งแต่เทียบคู่จนแยกลูกปลา",
+    excerpt:
+      "เลือกพ่อแม่พันธุ์ เตรียมบ่อเพาะ หวอดและการรัด อาหารลูกปลาตามอายุ และเรื่องที่ต้องคิดก่อนมีลูกปลาหลายร้อยตัว",
+    image: "/images/breeds/halfmoon.jpg",
+    imageAlt: "ปลากัดฮาล์ฟมูนสีแดง หางแผ่กว้างบนพื้นหลังมืด",
+    readMin: 10,
+    date: "2026-12-26",
+    author: "ผู้ดูแล BettaHub",
+    related: ["betta-types", "betta-splendens", "betta-water"],
+    available: true,
+  },
+  {
     slug: "setup-betta-tank",
-    category: "คู่มือมือใหม่",
+    category: "ตู้และน้ำ",
     title: "จัดตู้ปลากัด ควรใช้ตู้ขนาดเท่าไหร่ ต้องมีอะไรบ้าง",
     excerpt:
-      "ตู้กี่ลิตรถึงจะพอ ต้องมีกรองไหม ต้องซื้ออะไรบ้าง ไล่ให้ดูทีละอย่างตั้งแต่เลือกตู้ เตรียมน้ำ จนถึงเรื่องที่ห้ามทำกับปลากัด",
+      "ตู้กี่ลิตรถึงจะพอ ต้องมีกรองไหม ต้องซื้ออะไรบ้าง ไล่ให้ดูทีละอย่างตั้งแต่เลือกตู้ เตรียมน้ำ ไปจนถึงเรื่องที่ห้ามทำ",
     image: "/images/tank.jpg",
     imageAlt: "ปลากัดสีม่วงครีบยาวในตู้กระจกทรงสี่เหลี่ยมปูกรวดสีอ่อน",
-    readMin: 8,
+    readMin: 9,
     date: "2026-06-18",
     updated: "2026-12-26",
     author: "ผู้ดูแล BettaHub",
+    related: ["betta-water", "best-betta-filters", "betta-budget"],
     available: true,
   },
   {
     slug: "betta-types",
     category: "รู้จักปลากัด",
-    title: "รู้จักสายพันธุ์ปลากัด และวิธีเลือกตัวที่สุขภาพดี",
+    title: "สายพันธุ์ปลากัด ทรงหาง สี และวิธีเลือกตัวที่แข็งแรง",
     excerpt:
-      "สายพันธุ์ปลากัดยอดนิยมแบ่งตามครีบ/หางและสีสัน ตัวผู้ต่างจากตัวเมียอย่างไร พร้อมเช็กลิสต์เลือกตัวที่แข็งแรงตั้งแต่ที่ร้าน",
+      "ปลากัดจีน ฮาล์ฟมูน คราวน์เทล ปลากัดหม้อ หางคู่ และหูช้าง ต่างกันตรงไหน สีคอยกับกาแล็กซีคืออะไร และดูอะไรก่อนซื้อ",
     image: "/images/betta-red.jpg",
     imageAlt: "ปลากัดสีแดงอมส้มครีบยาว พื้นหลังสีดำ",
-    readMin: 7,
+    readMin: 11,
     date: "2026-06-20",
+    updated: "2026-12-26",
     author: "ผู้ดูแล BettaHub",
+    related: ["betta-splendens", "wild-bettas", "betta-breeding"],
     available: true,
   },
   {
     slug: "best-betta-filters",
-    category: "รีวิวอุปกรณ์",
-    title: "เครื่องกรองสำหรับตู้ปลากัด เลือกแบบไหนดี ฉบับเข้าใจง่าย",
+    category: "ตู้และน้ำ",
+    title: "เครื่องกรองสำหรับตู้ปลากัด แบบไหนดี",
     excerpt:
-      "ปลากัดไม่ชอบน้ำแรง การเลือกเครื่องกรองจึงต่างจากปลาทั่วไป รวมประเภทกรองที่เหมาะ วิธีลดแรงน้ำ และเกณฑ์เลือกให้คุ้มราคา",
+      "ปลากัดไม่ชอบน้ำแรง เทียบกรองฟองน้ำ กรองแขวน และกรองในตู้ ของที่ต้องซื้อพร้อมราคา และวิธีทำให้กรองที่มีอยู่เบาลง",
     image: "/images/aquarium.jpg",
     imageAlt: "ปลากัดสีแดงเข้มว่ายในตู้กระจกทรงสูงน้ำใส",
-    readMin: 7,
+    readMin: 6,
     date: "2026-06-12",
+    updated: "2026-12-26",
     author: "ผู้ดูแล BettaHub",
+    related: ["sponge-filter-setup", "betta-water", "setup-betta-tank"],
     available: true,
   },
   {
     slug: "feeding-betta",
-    category: "การดูแล",
-    title: "ให้อาหารปลากัดยังไงให้สุขภาพดี ไม่ทำน้ำเสีย",
+    category: "อาหารและงบ",
+    title: "การให้อาหารปลากัด กินอะไร ให้วันละเท่าไหร่",
     excerpt:
-      "ปริมาณ ความถี่ และชนิดอาหารที่เหมาะกับปลากัด พร้อมวิธีป้องกันท้องอืด ท้องผูก และน้ำขุ่นจากการให้อาหารเกิน",
+      "อาหารแต่ละแบบต่างกันอย่างไร ให้กี่เม็ด กี่มื้อ ไปเที่ยวหลายวันทำอย่างไร และทำอะไรก่อนเมื่อท้องป่อง",
     image: "/images/care.jpg",
     imageAlt: "ปลากัดสีแดง-ฟ้าสุขภาพดีในตู้ที่มีต้นไม้น้ำและกรวดสีน้ำเงิน",
     readMin: 6,
     date: "2026-06-05",
+    updated: "2026-12-26",
     author: "ผู้ดูแล BettaHub",
+    related: ["betta-not-eating", "betta-water", "betta-budget"],
     available: true,
   },
   {
     slug: "betta-budget",
-    category: "คู่มือมือใหม่",
-    title: "เลี้ยงปลากัดใช้งบเท่าไหร่? เช็กลิสต์อุปกรณ์พร้อมราคา",
+    category: "อาหารและงบ",
+    title: "เลี้ยงปลากัดใช้งบเท่าไหร่ ราคาอุปกรณ์ทีละชิ้น",
     excerpt:
-      "รวมราคาของที่ต้องซื้อทีละชิ้น ชุดเล็กสุดกับชุดมีกรองต่างกันเท่าไหร่ อะไรซื้อก่อน อะไรรอได้ และค่าไฟต่อเดือนของปั๊มลม",
+      "รวมราคาของที่ต้องซื้อทีละชิ้น ชุดไม่มีกรองกับชุดมีกรองต่างกันเท่าไหร่ อะไรซื้อก่อน อะไรรอได้ และค่าไฟต่อเดือนของปั๊มลม",
     image: "/images/betta-blue.jpg",
     imageAlt: "ปลากัดสีน้ำเงินครีบพลิ้ว พื้นหลังสีดำ",
-    readMin: 5,
+    readMin: 6,
     date: "2026-12-25",
+    updated: "2026-12-26",
     author: "ผู้ดูแล BettaHub",
+    related: ["setup-betta-tank", "sponge-filter-setup", "feeding-betta"],
     available: true,
   },
   {
     slug: "sponge-filter-setup",
-    category: "วิธีติดตั้ง",
+    category: "ตู้และน้ำ",
     title: "วิธีต่อกรองฟองน้ำกับปั๊มลม ทีละขั้น พร้อมวิธีแก้เมื่อลมไม่ออก",
     excerpt:
       "ต่อสายตรงไหน เช็ควาล์วหันด้านไหน วางปั๊มลมสูงหรือต่ำกว่าตู้ ลดแรงลมอย่างไรไม่ให้ปลากัดเหนื่อย และล้างฟองน้ำเมื่อไหร่",
     image: "/images/filter.jpg",
     imageAlt: "ปลากัดครีบยาวสีแดง-น้ำเงินว่ายในตู้น้ำโทนมืด",
-    readMin: 5,
+    readMin: 6,
     date: "2026-12-25",
+    updated: "2026-12-26",
     author: "ผู้ดูแล BettaHub",
+    related: ["best-betta-filters", "betta-water", "betta-budget"],
     available: true,
   },
   {
     slug: "betta-not-eating",
-    category: "การดูแล",
-    title: "ปลากัดไม่กินอาหาร เกิดจากอะไร? เช็กทีละข้อก่อนสายเกินไป",
+    category: "สุขภาพ",
+    title: "ปลากัดไม่กินอาหาร เกิดจากอะไร เช็กทีละข้อ",
     excerpt:
-      "ปลาเพิ่งมาใหม่ น้ำเย็นช่วงหน้าหนาว น้ำเสีย ท้องอืด หรือป่วย — ลำดับการเช็กที่ทำได้เองที่บ้าน และอาการที่ควรพาไปหาสัตวแพทย์",
+      "ปลาเพิ่งมาใหม่ น้ำเย็นช่วงหน้าหนาว น้ำเสีย ท้องอืด หรือป่วย ลำดับการเช็กที่ทำได้เองที่บ้าน และอาการที่ควรพาไปหาสัตวแพทย์",
     image: "/images/betta-white.jpg",
     imageAlt: "ปลากัดสีขาวครีบสง่างาม พื้นหลังสีดำ",
-    readMin: 6,
+    readMin: 5,
     date: "2026-12-25",
+    updated: "2026-12-26",
     author: "ผู้ดูแล BettaHub",
+    related: ["betta-diseases", "feeding-betta", "betta-water"],
     available: true,
   },
 ];
 
-// ภายในโมดูลเท่านั้น — หน้าเพจใช้ getArticleOrThrow/getAdjacentArticles (ไม่เผยตัวที่คืน undefined ออกไป)
+// ภายในโมดูลเท่านั้น — หน้าเพจใช้ getArticleOrThrow (ไม่เผยตัวที่คืน undefined ออกไป)
 function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
@@ -218,23 +270,14 @@ export function buildArticleMetadata(
   };
 }
 
-/**
- * บทความก่อนหน้า/ถัดไป เรียงตามวันที่ (เก่า→ใหม่) เฉพาะบทความที่เปิดอ่านได้
- * หมายเหตุ: เรียงตามวันที่ล้วน ไม่ใช่ตามหมวด (category ของแต่ละบทความไม่ซ้ำกัน จับคู่ตามหมวดจะได้ 0)
- */
-export function getAdjacentArticles(slug: string): { prev?: Article; next?: Article } {
-  const ordered = articles.filter((a) => a.available).sort((a, b) => a.date.localeCompare(b.date));
-  const i = ordered.findIndex((a) => a.slug === slug);
-  if (i === -1) return {};
-  return {
-    prev: i > 0 ? ordered[i - 1] : undefined,
-    next: i < ordered.length - 1 ? ordered[i + 1] : undefined,
-  };
+/** บทความในหมวด ตามลำดับใน articles (จัดลำดับการอ่านไว้แล้ว) */
+export function articlesInCategory(category: Category): Article[] {
+  return articles.filter((a) => a.available && a.category === category);
 }
 
-export const gallery: GalleryItem[] = [
-  { src: "/images/betta-red.jpg", alt: "ปลากัดสีแดงอมส้มครีบยาว พื้นหลังสีดำ" },
-  { src: "/images/betta-blue.jpg", alt: "ปลากัดสีน้ำเงินครีบพลิ้ว พื้นหลังสีดำ" },
-  { src: "/images/betta-white.jpg", alt: "ปลากัดสีขาวครีบสง่างาม พื้นหลังสีดำ" },
-  { src: "/images/filter.jpg", alt: "ปลากัดครีบยาวสีแดง-น้ำเงินว่ายในตู้น้ำโทนมืด" },
-];
+/** บทความที่เปิดอ่านได้ เรียงจากแก้ไขล่าสุด */
+export function articlesByUpdate(): Article[] {
+  return articles
+    .filter((a) => a.available)
+    .sort((a, b) => (b.updated ?? b.date).localeCompare(a.updated ?? a.date));
+}

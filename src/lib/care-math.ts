@@ -38,9 +38,3 @@ export function weeklyChangeLiters(volumeL: number): { min: number; max: number 
     max: (v * WEEKLY_CHANGE_MAX_PCT) / 100,
   };
 }
-
-/** ปริมาตรต่อปลากัด 1 ตัว (ลิตร) — ใช้เตือนเมื่อตู้เล็กเกินไป; คืน null ถ้า input ไม่ถูกต้อง */
-export function litersPerBetta(volumeL: number, fish: number): number | null {
-  if (!Number.isFinite(volumeL) || volumeL <= 0 || !Number.isFinite(fish) || fish <= 0) return null;
-  return volumeL / fish;
-}
