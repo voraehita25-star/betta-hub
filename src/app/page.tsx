@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { articles, articlesByUpdate } from "@/lib/content";
+import { articles } from "@/lib/content";
 import { ArticleIndex } from "@/components/article-index";
 import { JsonLd } from "@/components/json-ld";
 import { websiteJsonLd, blogItemListJsonLd } from "@/lib/jsonld";
 import { MIN_LITERS_PER_BETTA, WEEKLY_CHANGE_MAX_PCT, WEEKLY_CHANGE_MIN_PCT } from "@/lib/care-math";
-import { formatThaiDate } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: {
@@ -15,11 +14,11 @@ export const metadata: Metadata = {
   },
 };
 
-const JARS = [
-  { label: "สายพันธุ์", href: "/articles/betta-types", image: "/images/betta-red.jpg" },
-  { label: "จัดตู้", href: "/articles/setup-betta-tank", image: "/images/betta-white.jpg" },
-  { label: "โรคและอาการ", href: "/articles/betta-diseases", image: "/images/betta-blue.jpg" },
-  { label: "เพาะพันธุ์", href: "/articles/betta-breeding", image: "/images/hero.jpg" },
+const SHORTCUTS = [
+  { label: "สายพันธุ์", href: "/articles/betta-types" },
+  { label: "จัดตู้", href: "/articles/setup-betta-tank" },
+  { label: "โรคและอาการ", href: "/articles/betta-diseases" },
+  { label: "เพาะพันธุ์", href: "/articles/betta-breeding" },
 ];
 
 const CARE_FACTS = [
@@ -34,8 +33,6 @@ const CARE_FACTS = [
   { label: "ตัวผู้ในตู้เดียวกัน", value: "ไม่เกิน 1 ตัว", href: "/articles/betta-types#behavior" },
 ];
 
-const RECENT_COUNT = 5;
-
 export default function Home() {
   return (
     <>
@@ -46,40 +43,42 @@ export default function Home() {
         )}
       />
 
-      <section className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-14 sm:pb-10">
-        <h1 className="text-4xl leading-tight font-bold sm:text-5xl sm:leading-tight">
-          สารานุกรมปลากัด
-        </h1>
-        <p className="mt-4 max-w-[40rem] text-lg leading-relaxed">
-          ปลากัดมาจากไหน แต่ละพันธุ์ต่างกันตรงไหน เลี้ยงในตู้แบบไหน ป่วยแล้วทำอะไรได้บ้าง
-          ทุกหน้าบอกแหล่งอ้างอิงไว้ท้ายเรื่อง
-        </p>
+      <section className="bg-tank text-tank-foreground">
+        <div className="mx-auto grid max-w-6xl items-center gap-x-8 px-5 pt-10 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:pt-0">
+          <div>
+            <h1 className="text-4xl leading-tight font-bold sm:text-5xl sm:leading-tight">
+              สารานุกรมปลากัด
+            </h1>
+            <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-pretty">
+              ปลากัดมาจากไหน แต่ละพันธุ์ต่างกันตรงไหน เลี้ยงในตู้แบบไหน ป่วยแล้วทำอะไรได้บ้าง
+              ทุกหน้าบอกแหล่งอ้างอิงไว้ท้ายเรื่อง
+            </p>
+            <nav aria-label="ทางลัด" className="mt-6">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {SHORTCUTS.map((shortcut) => (
+                  <li key={shortcut.href}>
+                    <Link
+                      href={shortcut.href}
+                      className="font-heading text-lg font-semibold underline decoration-tank-foreground/40 underline-offset-4 hover:decoration-tank-foreground focus-visible:outline-tank-foreground"
+                    >
+                      {shortcut.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <Image
+            src="/images/hero.jpg"
+            alt="ปลากัดสีแดงครีบยาว หางแผ่เป็นครึ่งวงกลม"
+            width={1800}
+            height={1200}
+            preload
+            sizes="(max-width: 768px) 100vw, 600px"
+            className="mt-4 aspect-[6/5] w-full object-cover object-[72%_50%] md:mt-0"
+          />
+        </div>
       </section>
-
-      <nav aria-label="เรื่องที่คนเปิดอ่านบ่อย" className="bg-tank text-tank-foreground">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 pb-6 sm:px-8 md:grid-cols-4 md:gap-4">
-          {JARS.map((jar, index) => (
-            <li key={jar.href}>
-              <Link href={jar.href} className="group block focus-visible:outline-tank-foreground">
-                <span className="jar block aspect-[3/4]">
-                  <Image
-                    src={jar.image}
-                    alt=""
-                    fill
-                    loading="eager"
-                    fetchPriority={index === 0 ? "high" : undefined}
-                    sizes="(max-width: 768px) 100vw, 540px"
-                    className="object-cover"
-                  />
-                </span>
-                <span className="mt-3 block font-heading text-lg font-semibold underline-offset-4 group-hover:underline">
-                  {jar.label}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       <section aria-labelledby="index" className="mx-auto max-w-6xl px-5 pt-14 sm:px-8">
         <h2 id="index" className="mb-4 text-2xl font-bold">
@@ -112,27 +111,16 @@ export default function Home() {
           </table>
         </section>
 
-        <section aria-labelledby="recent">
-          <h2 id="recent" className="text-2xl font-bold">
-            แก้ไขล่าสุด
+        <section aria-labelledby="calculator">
+          <h2 id="calculator" className="text-2xl font-bold">
+            เปลี่ยนน้ำครั้งละกี่ลิตร
           </h2>
-          <ul className="mt-4 border-t border-foreground">
-            {articlesByUpdate()
-              .slice(0, RECENT_COUNT)
-              .map((article) => (
-                <li key={article.slug} className="border-b border-border py-3">
-                  <Link href={`/articles/${article.slug}`} className="link leading-snug">
-                    {article.title}
-                  </Link>
-                  <time
-                    dateTime={article.updated ?? article.date}
-                    className="block text-sm text-muted-foreground"
-                  >
-                    {formatThaiDate(article.updated ?? article.date)}
-                  </time>
-                </li>
-              ))}
-          </ul>
+          <p className="mt-4 leading-relaxed text-pretty">
+            ใส่ขนาดตู้เป็นลิตร หรือกว้าง ยาว สูง แล้วเครื่องคำนวณจะบอกจำนวนลิตรที่ควรเปลี่ยนต่อสัปดาห์
+          </p>
+          <Link href="/tools/water-change" className="button mt-5">
+            เปิดเครื่องคำนวณ
+          </Link>
         </section>
       </div>
     </>

@@ -39,7 +39,7 @@ export function TocNav({ items }: { items: readonly TocItem[] }) {
           <a
             href={`#${it.id}`}
             aria-current={active === it.id ? "true" : undefined}
-            className="block text-muted-foreground hover:text-link hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-foreground"
+            className="block text-balance text-muted-foreground hover:text-link hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-foreground"
           >
             {it.label}
           </a>

@@ -15,11 +15,11 @@ export const metadata = buildArticleMetadata(
 );
 
 const SOURCES = [
-  ILLINOIS_VET,
-  UF_AMMONIA,
-  MERCK_ENVIRONMENT,
-  MERCK_HAZARDS,
   CHEWY_TEMPERATURE,
+  ILLINOIS_VET,
+  MERCK_ENVIRONMENT,
+  UF_AMMONIA,
+  MERCK_HAZARDS,
 ] as const;
 
 const Cite = createCite(SOURCES);
@@ -85,7 +85,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="เทอร์โมมิเตอร์ดิจิทัลสายจุ่ม All About Pet"
-        price="35 บาท (ธันวาคม 2026)"
+        price="35 บาท (ธันวาคม 2569)"
         why="ซื้อตัวนี้ก่อนฮีตเตอร์ วัดตอนเช้ามืดสักสามวัน ถ้าไม่ต่ำกว่า 24°C เลยก็ไม่ต้องซื้อฮีตเตอร์"
         affiliateKey="thermometer"
       />

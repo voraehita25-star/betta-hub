@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { toBuddhistYear } from "@/lib/site";
 
 const LINKS = [
   { label: "บทความทั้งหมด", href: "/articles" },
@@ -30,7 +31,7 @@ export function SiteFooter() {
         <p className="mt-2 max-w-[44rem] text-sm leading-relaxed text-muted-foreground">
           ข้อมูลโรคและการรักษาใช้ประกอบการดูแลเบื้องต้น ไม่แทนการตรวจโดยสัตวแพทย์
         </p>
-        <p className="mt-6 text-sm text-muted-foreground">© {new Date().getFullYear()} BettaHub</p>
+        <p className="mt-6 text-sm text-muted-foreground">© {toBuddhistYear(new Date().getFullYear())} BettaHub</p>
       </div>
     </footer>
   );

@@ -8,6 +8,7 @@ import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { SourceList } from "@/components/citations";
 import { JsonLd } from "@/components/json-ld";
+import { keepWords } from "@/components/keep-words";
 import { PhotoCredit } from "@/components/photo-credit";
 import { PhraseWrap } from "@/components/phrase-wrap";
 import { TocNav, type TocItem } from "@/components/toc-nav";
@@ -54,6 +55,7 @@ export function ArticleLayout({
 
       <nav aria-label="สารบัญ" className="hidden lg:block">
         <div className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto pt-1 pb-6">
+          <p className="mb-3 font-heading font-semibold">ในหน้านี้</p>
           <TocNav items={items} />
         </div>
       </nav>
@@ -85,7 +87,7 @@ export function ArticleLayout({
 
         <div className="article-prose mt-7">
           <Infobox article={article} facts={facts} />
-          {children}
+          {keepWords(children)}
           {faq && <Faq items={faq} />}
           <SourceList sources={sources} />
         </div>
@@ -113,7 +115,7 @@ function Infobox({ article, facts }: { article: Article; facts?: readonly Fact[]
           className="aspect-[4/3] w-full object-cover"
         />
         <figcaption className="px-4 py-2.5 text-sm text-muted-foreground">
-          {article.imageAlt}
+          {keepWords(article.imageAlt)}
           <PhotoCredit src={article.image} />
         </figcaption>
       </figure>
@@ -125,7 +127,7 @@ function Infobox({ article, facts }: { article: Article; facts?: readonly Fact[]
               className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-b border-border py-2 last:border-b-0"
             >
               <dt className="text-muted-foreground">{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd>{keepWords(fact.value)}</dd>
             </div>
           ))}
         </dl>
@@ -145,8 +147,8 @@ function Faq({ items }: { items: readonly FaqItem[] }) {
       <div className="max-w-[44rem] border-t border-border">
         {items.map((it) => (
           <details key={it.q} className="border-b border-border py-3">
-            <summary className="cursor-pointer font-semibold">{it.q}</summary>
-            <p className="mt-2">{it.a}</p>
+            <summary className="cursor-pointer font-semibold">{keepWords(it.q)}</summary>
+            <p className="mt-2">{keepWords(it.a)}</p>
           </details>
         ))}
       </div>
@@ -165,7 +167,7 @@ function RelatedArticles({ slugs }: { slugs: readonly string[] }) {
         {slugs.map(getArticleOrThrow).map((a) => (
           <li key={a.slug}>
             <Link href={`/articles/${a.slug}`} className="link">
-              {a.title}
+              {keepWords(a.title)}
             </Link>
           </li>
         ))}

@@ -3,6 +3,7 @@ import { getArticleOrThrow, buildArticleMetadata } from "@/lib/content";
 import { ArticleLayout, type Fact } from "@/components/article-layout";
 import { createCite } from "@/components/citations";
 import { DataTable } from "@/components/data-table";
+import { Figure } from "@/components/figure";
 import {
   FISHBASE_SPLENDENS,
   IFAS,
@@ -33,21 +34,29 @@ const SOURCES = [
     url: "https://archive.org/details/biostor-107624",
   },
   {
-    id: "cantor-1849",
-    title: "Catalogue of Malayan Fishes (Cantor, 1849)",
-    publisher: "Journal of the Asiatic Society of Bengal",
-    url: "https://archive.org/details/biostor-235123",
-  },
-  {
     id: "eschmeyer",
     title: "Betta splendens, Catalog of Fishes",
     publisher: "California Academy of Sciences",
     url: "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=19458",
   },
   FISHBASE_SPLENDENS,
+  MONVISES,
+  {
+    id: "natgeo",
+    title: "Betta fish",
+    publisher: "National Geographic",
+    url: "https://www.nationalgeographic.com/animals/fish/facts/betta-fish",
+  },
+  {
+    id: "cantor-1849",
+    title: "Catalogue of Malayan Fishes (Cantor, 1849)",
+    publisher: "Journal of the Asiatic Society of Bengal",
+    url: "https://archive.org/details/biostor-235123",
+  },
+  KARUN,
+  PANIJPAN_2020,
   USFWS,
   IFAS,
-  KARUN,
   {
     id: "tate-2017",
     title: "Life in a bubble (Tate และคณะ, 2017)",
@@ -60,17 +69,15 @@ const SOURCES = [
     publisher: "Physiological Reports",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5555888/",
   },
-  {
-    id: "natgeo",
-    title: "Betta fish",
-    publisher: "National Geographic",
-    url: "https://www.nationalgeographic.com/animals/fish/facts/betta-fish",
-  },
-  PANIJPAN_2020,
   KOWASUPAT_2014,
-  MONVISES,
   KWON,
   ZHANG,
+  {
+    id: "gambling-act",
+    title: "Gambling Act B.E. 2478 (คำแปลภาษาอังกฤษ)",
+    publisher: "กรมการปกครอง",
+    url: "https://multi.dopa.go.th/legal/assets/modules/news/uploads/0432fc2d73b28c02d3ef83280fbac42a5be9472084aa8061454443235972757.pdf",
+  },
   {
     id: "cabinet-2562",
     title: "มติคณะรัฐมนตรี 5 กุมภาพันธ์ 2562",
@@ -83,12 +90,6 @@ const SOURCES = [
     publisher: "ราชกิจจานุเบกษา",
     url: "https://ratchakitcha.soc.go.th/documents/71561.pdf",
   },
-  {
-    id: "gambling-act",
-    title: "Gambling Act B.E. 2478 (คำแปลภาษาอังกฤษ)",
-    publisher: "กรมการปกครอง",
-    url: "https://multi.dopa.go.th/legal/assets/modules/news/uploads/0432fc2d73b28c02d3ef83280fbac42a5be9472084aa8061454443235972757.pdf",
-  },
   ONEP_2020,
 ] as const;
 
@@ -97,8 +98,8 @@ const Cite = createCite(SOURCES);
 const FACTS: readonly Fact[] = [
   { label: "ชื่อวิทยาศาสตร์", value: <><em>Betta splendens</em> Regan, 1910</> },
   { label: "วงศ์", value: "Osphronemidae วงศ์เดียวกับปลาแรดและปลากระดี่" },
-  { label: "ความยาว", value: "ป่า 3.7–5.5 ซม. เลี้ยง 6–6.5 ซม." },
-  { label: "อายุ", value: "ราว 2 ปีในธรรมชาติ 2–5 ปีในที่เลี้ยง" },
+  { label: "ความยาว", value: <>ป่า 3.7–5.5 ซม.<br />เลี้ยง 6–6.5 ซม.</> },
+  { label: "อายุ", value: <>ป่า ราว 2 ปี<br />เลี้ยง 2–5 ปี</> },
   { label: "ถิ่นหลัก", value: "ที่ราบภาคกลางของไทย" },
   { label: "อาหารในธรรมชาติ", value: "แพลงก์ตอนสัตว์ ลูกน้ำ ตัวอ่อนแมลง" },
   { label: "สถานะ IUCN", value: "มีแนวโน้มใกล้สูญพันธุ์ (VU)" },
@@ -147,7 +148,7 @@ export default function Article() {
       <p>
         ชาร์ลส์ เทต รีแกน นักมีนวิทยาชาวอังกฤษ ตั้งชื่อ <em>Betta splendens</em> ในปี 2453
         จากปลาเก้าตัวที่กัปตันสแตนลีย์ ฟลาวเวอร์ เก็บจากกรุงเทพฯ แม่น้ำเจ้าพระยา และปีนัง
-        <Cite id="regan-1910" /> บางแหล่งเขียนปี 2452 เพราะวารสารเล่มนั้นเป็นของปี 1909 แต่พิมพ์ออกจริงปีถัดมา
+        <Cite id="regan-1910" /> บางแหล่งเขียนปี 2452 ตามปีที่ลงไว้บนวารสาร แต่เล่มนั้นพิมพ์ออกจริงปีถัดมา
         <Cite id="eschmeyer" />
       </p>
       <p>
@@ -203,6 +204,11 @@ export default function Article() {
       </p>
 
       <h2 id="habitat">บ้านในธรรมชาติ</h2>
+      <Figure
+        src="/images/photos/rice-field.jpg"
+        alt="นาข้าวเขียวมีสะพานไม้และภูเขาด้านหลัง"
+        caption="นาข้าวที่ปาย แม่ฮ่องสอน นาข้าว คู และหนองที่มีพืชรกเป็นที่อยู่ของปลากัด"
+      />
       <p>
         ปลากัดอยู่ในน้ำนิ่งหรือไหลเอื่อย ตื้น และมีพืชรก เช่น นาข้าว คู คลอง หนอง และทุ่งน้ำท่วม
         <Cite id="ifas" />
@@ -238,6 +244,11 @@ export default function Article() {
       </p>
 
       <h2 id="behaviour">นิสัยและการสืบพันธุ์</h2>
+      <Figure
+        src="/images/photos/male-bubble-nest.jpg"
+        alt="ปลากัดตัวผู้สีน้ำเงินแดงอยู่ใต้ฟองที่ลอยเป็นแพบนผิวน้ำ"
+        caption="ตัวผู้กับหวอดที่ลอยอยู่บนผิวน้ำเหนือตัวมัน"
+      />
       <p>
         ปลากัดเริ่มก้าวร้าวใส่กันตอนอายุราวเดือนครึ่งถึงสองเดือน ตัวผู้ที่เฝ้ารังดุกับตัวผู้ด้วยกันที่สุด
         รองลงมาคือตัวเมียที่ยังไม่วางไข่ และน้อยที่สุดกับตัวเมียที่วางไข่ให้แล้ว
@@ -269,6 +280,11 @@ export default function Article() {
       </p>
 
       <h2 id="thailand">ปลากัดกับคนไทย</h2>
+      <Figure
+        src="/images/photos/breeding-farm.jpg"
+        alt="บ่อปูนกลมหลายสิบใบเรียงใต้ตาข่ายกรองแสง ในบ่อมีใบไม้และพืชน้ำ"
+        caption="ฟาร์มเพาะปลากัดในไทย เลี้ยงในบ่อปูนกลมที่ใส่ใบไม้และพืชน้ำ"
+      />
       <p>
         บันทึกของแคนเตอร์ที่พิมพ์ในปี 2392 เล่าว่าคนสยามนิยมดูปลากัดกันมาก พนันกันหนัก
         และสิทธิ์จัดแข่งต้องประมูลจากหลวง ทำรายได้ให้พระคลังไม่น้อยในแต่ละปี

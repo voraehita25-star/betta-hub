@@ -30,7 +30,7 @@
   --border: #d3dbde;
   --input: #87949b;
 
-  /* พื้นดำสนิทเท่ากับฉากหลังของภาพปลา เพื่อให้ภาพกลืนเป็นแผงเดียว */
+  /* พื้นดำสนิทเท่ากับฉากหลังของภาพปลาบนหน้าแรก เพื่อให้ภาพกลืนเป็นแผงเดียว */
   --tank: #000000;
   --tank-foreground: #ffffff;
 
@@ -93,18 +93,15 @@
     @apply inline-flex items-center rounded-sm bg-foreground px-5 py-2.5 text-base font-semibold text-background hover:bg-link;
   }
 
-  /* ---------- โหลปลาบนหน้าแรก: เส้นผิวน้ำอยู่ระดับเดียวกันทุกโหล ---------- */
-  .jar {
-    @apply relative overflow-hidden rounded-b-md border border-t-0 border-tank-foreground/35;
-  }
-  .jar::after {
-    content: "";
-    @apply pointer-events-none absolute inset-x-0 top-[9%] h-px bg-tank-foreground/45;
-  }
-
   /* ---------- เนื้อบทความ ---------- */
   .article-prose {
     @apply text-[1.0625rem] leading-[1.9];
+  }
+  .article-prose :is(p, li, figcaption, dd) {
+    text-wrap: pretty;
+  }
+  .article-prose :is(td, th) {
+    text-wrap: balance;
   }
   .article-prose > p,
   .article-prose > ul,

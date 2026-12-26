@@ -4,6 +4,7 @@ import { ArticleLayout, type Fact } from "@/components/article-layout";
 import { Callout, GearPick, SPEC_ONLY_LABEL } from "@/components/article-ui";
 import { createCite } from "@/components/citations";
 import { DataTable } from "@/components/data-table";
+import { Figure } from "@/components/figure";
 import {
   MERCK_AQUARIUM,
   MERCK_DISORDERS,
@@ -25,7 +26,6 @@ export const metadata = buildArticleMetadata(
 );
 
 const SOURCES = [
-  UF_ICH,
   {
     id: "uf-parasites",
     title: "Introduction to Freshwater Fish Parasites (CIR716)",
@@ -33,11 +33,13 @@ const SOURCES = [
     url: "https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/09/Introduction-to-Freshwater-Fish-Parasites.pdf",
   },
   UF_AMMONIA,
+  UF_ICH,
+  ZUANON,
   {
-    id: "uf-antibiotics",
-    title: "Use of Antibiotics in Ornamental Fish Aquaculture (CIR84)",
-    publisher: "University of Florida IFAS Extension",
-    url: "https://ask.ifas.ufl.edu/publication/FA084/pdf",
+    id: "fisheries-2022",
+    title: "การเฝ้าระวังโรคสัตว์น้ำช่วงฤดูฝน (2565)",
+    publisher: "กรมประมง",
+    url: "https://www.opsmoac.go.th/ratchaburi-news-files-441391791905",
   },
   {
     id: "merck-parasites",
@@ -45,27 +47,19 @@ const SOURCES = [
     publisher: "Merck Veterinary Manual",
     url: "https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquarium-fishes/parasitic-diseases-of-fish",
   },
-  {
-    id: "merck-bacteria",
-    title: "Bacterial Diseases of Fish",
-    publisher: "Merck Veterinary Manual",
-    url: "https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquarium-fishes/bacterial-diseases-of-fish",
-  },
+  PLEEGING,
   MERCK_DISORDERS,
-  MERCK_HAZARDS,
-  MERCK_AQUARIUM,
   {
     id: "srac-479",
     title: "Columnaris Disease (1998)",
     publisher: "Southern Regional Aquaculture Center",
     url: "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/479b%20Columnaris%20Disease-%20A%20Bacterial%20Infection%20Caused%20by%20Flavobacterium%20columnare.pdf",
   },
-  SRAC_MYCOBACTERIA,
   {
-    id: "weerakhun-2019",
-    title: "Mycobacterium marinum and M. fortuitum infections in Siamese fighting fish (Weerakhun และคณะ, 2019)",
-    publisher: "Thai Journal of Veterinary Medicine",
-    url: "https://he01.tci-thaijo.org/index.php/tjvm/article/view/223906",
+    id: "merck-bacteria",
+    title: "Bacterial Diseases of Fish",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquarium-fishes/bacterial-diseases-of-fish",
   },
   {
     id: "thai-parasites-2025",
@@ -74,24 +68,18 @@ const SOURCES = [
     url: "https://ph02.tci-thaijo.org/index.php/tsujournal/article/download/257870/172075/975051",
   },
   {
-    id: "wu-2012",
-    title: "Fish Tank Granuloma Caused by Mycobacterium marinum (Wu และคณะ, 2012)",
-    publisher: "PLoS ONE",
-    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3401166/",
-  },
-  PLEEGING,
-  {
     id: "sirri-2020",
     title: "Swim Bladder Disorders in Koi Carp (Sirri และคณะ, 2020)",
     publisher: "Animals",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7692175",
   },
-  ZUANON,
+  MERCK_HAZARDS,
+  SRAC_MYCOBACTERIA,
   {
-    id: "saengsitthisak-2020",
-    title: "การดื้อยาของแบคทีเรียจากปลาสวยงามในเชียงใหม่ (Saengsitthisak และคณะ, 2020)",
-    publisher: "Pathogens",
-    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7700646/",
+    id: "weerakhun-2019",
+    title: "Mycobacterium marinum and M. fortuitum infections in Siamese fighting fish (Weerakhun และคณะ, 2019)",
+    publisher: "Thai Journal of Veterinary Medicine",
+    url: "https://he01.tci-thaijo.org/index.php/tjvm/article/view/223906",
   },
   {
     id: "chula-2023",
@@ -100,16 +88,29 @@ const SOURCES = [
     url: "https://digital.car.chula.ac.th/chulaetd/10514",
   },
   {
+    id: "wu-2012",
+    title: "Fish Tank Granuloma Caused by Mycobacterium marinum (Wu และคณะ, 2012)",
+    publisher: "PLoS ONE",
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3401166/",
+  },
+  {
+    id: "uf-antibiotics",
+    title: "Use of Antibiotics in Ornamental Fish Aquaculture (CIR84)",
+    publisher: "University of Florida IFAS Extension",
+    url: "https://ask.ifas.ufl.edu/publication/FA084/pdf",
+  },
+  {
+    id: "saengsitthisak-2020",
+    title: "การดื้อยาของแบคทีเรียจากปลาสวยงามในเชียงใหม่ (Saengsitthisak และคณะ, 2020)",
+    publisher: "Pathogens",
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7700646/",
+  },
+  MERCK_AQUARIUM,
+  {
     id: "avma-2013",
     title: "Guidelines for the Euthanasia of Animals (2013)",
     publisher: "American Veterinary Medical Association",
     url: "https://www.une.edu/pdfs/avma-guidelines-euthanasia",
-  },
-  {
-    id: "fisheries-2022",
-    title: "การเฝ้าระวังโรคสัตว์น้ำช่วงฤดูฝน (2565)",
-    publisher: "กรมประมง",
-    url: "https://www.opsmoac.go.th/ratchaburi-news-files-441391791905",
   },
 ] as const;
 
@@ -192,7 +193,7 @@ export default function Article() {
       <GearPick
         label={SPEC_ONLY_LABEL}
         name="ชุดตรวจแอมโมเนีย AQUA PRO"
-        price="671 บาท (ธันวาคม 2026)"
+        price="671 บาท (ธันวาคม 2569)"
         why="ถ้าจะเตรียมของไว้หนึ่งอย่างก่อนปลาป่วย ให้เป็นชุดตรวจ แอมโมเนียไม่มีสีไม่มีกลิ่น และอาการที่มันทำให้เกิดเหมือนโรคอื่นเกือบทุกโรค"
         points={["ตรวจได้ 150 ครั้งตามฉลาก อ่านแอมโมเนียรวมช่วง 0–10 ppm"]}
         affiliateKey="ammonia-test"
@@ -250,6 +251,11 @@ export default function Article() {
       />
 
       <h2 id="ich">โรคจุดขาว</h2>
+      <Figure
+        src="/images/photos/white-spot.jpg"
+        alt="ปลาคาร์ดินัลเตตร้ามีเม็ดขาวเล็กๆ กระจายตามตัวและครีบ"
+        caption="จุดขาวบนปลาคาร์ดินัลเตตร้า ในปลากัดเห็นเป็นเม็ดแบบเดียวกัน"
+      />
       <p>
         เกิดจากปรสิตเซลล์เดียวชื่อ <em>Ichthyophthirius multifiliis</em> มักมาหลังอุณหภูมิแกว่งหรือปลาอยู่แออัด
         ปล่อยไว้ปลาตายได้ทั้งตู้
@@ -287,7 +293,7 @@ export default function Article() {
       <p>
         กรมประมงเรียกโอโอดิเนียม
         <Cite id="fisheries-2022" /> เกิดจากปรสิต <em>Piscinoodinium</em> เห็นเป็นผงละเอียดสีทองหรือน้ำตาลทองเคลือบตัว
-        ต้องส่องไฟฉายเฉียงๆ ในห้องมืดถึงจะเห็นชัด ปลาถูตัว ไม่กิน และหอบ บางครั้งอยู่ที่เหงือกอย่างเดียวจนมองไม่เห็น
+        ช่วงแรกต้องส่องไฟฉายเฉียงๆ ในห้องมืดถึงจะเห็นชัด ภาพบนสุดของหน้านี้คือขั้นหนักแล้ว ปลาถูตัว ไม่กิน และหอบ บางครั้งอยู่ที่เหงือกอย่างเดียวจนมองไม่เห็น
         <Cite id="uf-parasites" />
         <Cite id="merck-parasites" />
       </p>

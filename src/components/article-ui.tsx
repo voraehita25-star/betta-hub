@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useId } from "react";
 import { affiliateHref } from "@/lib/affiliate";
+import { keepWords } from "@/components/keep-words";
 import { ProductGallery, type ProductImage } from "@/components/product-gallery";
 import { ReportLink } from "@/components/report-link";
 
@@ -98,16 +99,16 @@ export function GearPick({
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-muted-foreground">{label}</p>
+          <p className="mb-1 text-sm text-muted-foreground">{label}</p>
           <p id={headingId} className="font-heading text-lg leading-snug font-semibold">
-            {name}
+            {keepWords(name)}
           </p>
-          {price && <p className="mt-0.5 font-semibold">{price}</p>}
-          <p className="mt-2 text-base">{why}</p>
+          {price && <p className="mt-0.5 font-semibold">{keepWords(price)}</p>}
+          <p className="mt-2 text-base">{keepWords(why)}</p>
           {points && points.length > 0 && (
             <ul className="mt-2 list-disc space-y-1 pl-5 text-base marker:text-muted-foreground">
               {points.map((point) => (
-                <li key={point}>{point}</li>
+                <li key={point}>{keepWords(point)}</li>
               ))}
             </ul>
           )}
